@@ -25,12 +25,13 @@
 
 ## Fases de entrega
 
-> **Proposta para validação.** As fases abaixo agrupam os requisitos em entregas que fazem sentido sozinhas. Elas substituem as fases da apresentação original e ainda precisam ser confirmadas (ver [Questões em aberto](Questões-em-Aberto-e-Decisões)).
+As fases abaixo agrupam os requisitos em entregas que fazem sentido sozinhas. Elas substituem as fases da apresentação original.
 
 ### F1. Encontrar e analisar
 **Objetivo**: o assessor encontra imóveis no perfil dos clientes mais rápido, e o buscador encontra e avalia imóveis sozinho.
-- Contas e as três personas, com vínculo entre assessor e cliente.
-- Busca nos imóveis da Caixa, filtros salvos, favoritos, lembretes e busca em linguagem natural.
+- Contas e as três personas, com vínculo entre assessor e cliente e escritórios com vários membros.
+- Planos pagos, para que os limites de cada plano valham desde o início (ver [Modelo de negócio](Modelo-de-Negócio)).
+- Busca pública nos imóveis da Caixa, filtros salvos, favoritos, lembretes e busca em linguagem natural.
 - Perfil do investidor, Radar diário com encaixe por perfil e alertas por e-mail (imóvel novo e mudança).
 - Calculadora de viabilidade.
 - Registro manual da análise jurídica pelo assessor.
@@ -41,10 +42,11 @@
 - Investidor autoassessorado (até 3 jornadas em andamento).
 - Portal do investidor: etapa atual, prazos, mensagens a cada avanço, documentos e relatórios financeiros.
 - Carteira consolidada, inclusive com mais de um assessor.
-- Prazos médios por fase calculados a partir das jornadas da plataforma.
+- Prazos médios por fase calculados a partir das jornadas encerradas de cada assessor, exibidos depois de 5 jornadas encerradas.
 
 ### F3. Automatizar e ampliar
-**Objetivo**: reduzir o trabalho manual e ampliar os canais.
+**Objetivo**: reduzir o trabalho manual, ampliar os canais e aproximar buscadores de assessores.
 - Análise documental e jurídica por IA, a partir dos documentos do imóvel.
 - Notificações por WhatsApp.
-- Planos e limites comerciais (ver [Modelo de negócio](Modelo-de-Negócio)).
+- Cupons de desconto.
+- Portfólio público do assessor (ideia em detalhamento; ver [Portfólio do assessor](RF-Portfólio-do-Assessor)).

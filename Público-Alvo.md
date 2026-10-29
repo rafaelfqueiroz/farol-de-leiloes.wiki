@@ -17,7 +17,7 @@ A plataforma atende três personas. Uma mesma conta pode mudar de persona com o 
 
 ## Assessor
 
-**Quem é**: profissional ou escritório que vende assessoria em leilões de imóveis e conduz a compra para seus clientes. O sistema não diferencia papéis dentro da equipe do assessor: todos os membros atuam com o mesmo papel de assessor.
+**Quem é**: profissional ou escritório que vende assessoria em leilões de imóveis e conduz a compra para seus clientes. Na plataforma, o assessor atua por meio de um **escritório**; um profissional autônomo é um escritório com um membro. Cada membro da equipe tem seu próprio login, e o sistema não diferencia papéis: todos atuam como assessor.
 
 **O que precisa fazer**
 - Encontrar rapidamente imóveis no perfil de cada cliente.
@@ -32,6 +32,8 @@ A plataforma atende três personas. Uma mesma conta pode mudar de persona com o 
 - registrar documentos, fotos, custos reais e avanços de fase.
 
 A quantidade de jornadas que um assessor pode conduzir ao mesmo tempo depende do plano contratado (ver [Modelo de negócio](Modelo-de-Negócio)).
+
+No futuro, o histórico do assessor na plataforma formará um [portfólio público](RF-Portfólio-do-Assessor), para que buscadores possam escolher e contratar um assessor.
 
 ## Investidor
 
@@ -59,9 +61,12 @@ O investidor pode conduzir a própria compra, sem assessor. Nesse caso ele **atu
 
 ## Resumo de acesso
 
+Pessoas **sem conta** podem buscar imóveis e ver as páginas dos imóveis.
+
 | Capacidade | Buscador | Investidor | Investidor autoassessorado | Assessor |
 |---|:---:|:---:|:---:|:---:|
-| Buscar imóveis, filtros salvos, favoritos, lembretes | ● | ● | ● | ● |
+| Buscar imóveis e ver páginas de imóveis (também sem conta) | ● | ● | ● | ● |
+| Filtros salvos, favoritos, alertas e lembretes | ● | ● | ● | ● |
 | Calculadora de viabilidade | ● | ● | ● | ● |
 | Análise do imóvel por IA | ● | ● | ● | ● |
 | Perfil de investimento e Radar com encaixe | | | ● (próprio) | ● (por cliente) |

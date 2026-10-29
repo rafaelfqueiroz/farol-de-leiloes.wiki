@@ -14,6 +14,7 @@ Os requisitos estão organizados por módulo. Cada página traz as histórias de
 | Acompanhamento do investidor | `RF-INV` | [Acompanhamento do investidor](RF-Acompanhamento-do-Investidor) |
 | Notificações | `RF-NOT` | [Notificações](RF-Notificações) |
 | Suporte e administração | `RF-SUP`, `RF-ADM` | [Suporte e administração](RF-Suporte-e-Administração) |
+| Portfólio do assessor | `RF-POR` | [Portfólio do assessor](RF-Portfólio-do-Assessor) |
 
 ## Formato dos requisitos
 
@@ -21,5 +22,5 @@ Os requisitos estão organizados por módulo. Cada página traz as histórias de
 |---|---|
 | **ID** | Identificador permanente |
 | **Requisito** | O que o produto deve fazer, do ponto de vista de quem usa |
-| **Persona** | B = buscador, I = investidor, AU = investidor autoassessorado, A = assessor, Adm = administrador da plataforma |
+| **Persona** | Visitante = pessoa sem conta, B = buscador, I = investidor, AU = investidor autoassessorado, A = assessor, Adm = administrador da plataforma |
 | **Fase** | F1, F2 ou F3 (ver [Escopo e fases](Escopo-e-Fases)) |

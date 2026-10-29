@@ -29,6 +29,8 @@ Começa quando o assessor decide dar o lance em um imóvel para um cliente. É *
 - reformar, se o imóvel está em bom estado;
 - vender, se a compra é para morar.
 
+A ordem é fixa, com uma exceção: **Desocupar** pode correr em paralelo com **Regularizar**, porque a negociação com o ocupante costuma acontecer enquanto o registro está em andamento.
+
 | Fase | O que acontece |
 |---|---|
 | **Arremate** | Lance e pagamento, com checklist. Se o lance não for vencedor, a jornada termina. |
@@ -37,7 +39,7 @@ Começa quando o assessor decide dar o lance em um imóvel para um cliente. É *
 | **Reformar** | Checklist por etapa da obra, custo real e fotos. |
 | **Vender** | Preço, anúncio, visitas, aprovação do financiamento do comprador na Caixa e extrato final com o lucro. |
 
-Em cada fase, o investidor vê o prazo previsto e o real, recebe uma mensagem a cada avanço e encontra os documentos e fotos em um só lugar.
+Em cada fase, o investidor vê o tempo decorrido, recebe uma mensagem a cada avanço e encontra os documentos e fotos em um só lugar. Quando o assessor já tem 5 ou mais jornadas encerradas, o investidor também vê o prazo médio desse assessor para cada fase e se a fase está no prazo.
 
 ## Como cada problema é tratado
 

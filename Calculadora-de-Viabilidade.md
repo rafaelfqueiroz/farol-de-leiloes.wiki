@@ -2,7 +2,7 @@
 
 A calculadora responde: **vale a pena dar esse lance?** Para quem investe, mostra o lucro e a rentabilidade em três cenários de venda. Para quem vai morar, mostra o custo total e quanto se economiza em relação ao mercado. Ela funciona com pagamento à vista ou financiado.
 
-> **Proposta para validação.** As fórmulas abaixo foram escritas para este PRD, porque a calculadora original da Efetive ainda não foi recebida. Elas reproduzem os números da apresentação original (ver [Exemplo](#exemplo)). Devem ser validadas com a Efetive e, na parte tributária, com um contador. Todas as taxas são **parâmetros** com valor padrão e podem ser alteradas em cada simulação.
+> **Validação pendente.** As fórmulas abaixo foram escritas para este PRD, porque a calculadora original da Efetive ainda não foi recebida. Elas reproduzem os números da apresentação original (ver [Exemplo](#exemplo)). Ainda devem ser conferidas com a calculadora da Efetive e, na parte tributária, com um contador. Todas as taxas são **parâmetros** com valor padrão e podem ser alteradas em cada simulação.
 
 ## Histórias de usuário
 
@@ -21,11 +21,11 @@ A calculadora responde: **vale a pena dar esse lance?** Para quem investe, mostr
 | RF-CAL-05 | Calcular os resultados conforme as [fórmulas](#fórmulas) e mostrá-los à medida que as entradas mudam. | Todas | F1 |
 | RF-CAL-06 | No objetivo investimento, calcular **três cenários de venda**: acelerado, planejado e estendido, cada um com preço e prazo próprios. | Todas | F1 |
 | RF-CAL-07 | Mostrar os resultados antes e depois do imposto sobre ganho de capital. | Todas | F1 |
-| RF-CAL-08 | Comparar a rentabilidade mensal com a da renda fixa de referência. | Todas | F1 |
+| RF-CAL-08 | Comparar a rentabilidade mensal com a do CDI. | Todas | F1 |
 | RF-CAL-09 | Salvar, nomear, reabrir e excluir simulações. | Todas | F1 |
 | RF-CAL-10 | Anexar uma simulação a uma jornada como **plano** (ver [Jornada](RF-Jornada-de-Aquisição)). | A, AU | F2 |
 | RF-CAL-11 | Durante a jornada, recalcular os resultados usando o valor **real** de cada custo já registrado e o valor **previsto** dos demais. | A, AU, I | F2 |
-| RF-CAL-12 | O administrador define os valores padrão dos parâmetros (corretagem, alíquota do ganho de capital, taxa de referência). | Adm | F1 |
+| RF-CAL-12 | O administrador define os valores padrão dos parâmetros (corretagem e alíquota do ganho de capital). A taxa do CDI é atualizada todo mês. | Adm | F1 |
 | RF-CAL-13 | Limite de simulações por plano: TBD. | — | TBD |
 
 ## Entradas
@@ -54,7 +54,7 @@ A calculadora responde: **vale a pena dar esse lance?** Para quem investe, mostr
 | `e` | Entrada (% de `L`) | |
 | `i` | Taxa de juros mensal | |
 | `N` | Prazo do financiamento, em meses | |
-| — | Sistema de amortização | Proposta: SAC |
+| — | Sistema de amortização | Somente SAC |
 
 ### Venda (somente no objetivo investimento)
 
@@ -63,7 +63,7 @@ A calculadora responde: **vale a pena dar esse lance?** Para quem investe, mostr
 | `Ps`, `ns` | Preço de venda e prazo até a venda (meses) em cada cenário `s` ∈ {acelerado, planejado, estendido} | — |
 | `cV` | Corretagem na venda (% de `Ps`) | 5% |
 | `tGC` | Alíquota do imposto sobre ganho de capital | 15% |
-| `rRef` | Rentabilidade mensal da renda fixa de referência | Parâmetro do administrador |
+| `CDIa` | Taxa do CDI anualizada | Atualizada todo mês |
 
 ## Fórmulas
 
@@ -82,8 +82,8 @@ A calculadora responde: **vale a pena dar esse lance?** Para quem investe, mostr
 8. **Imposto**: `IRs = tGC · Gs`
 9. **Lucro líquido**: `LLs = LAIs − IRs`
 10. **Rentabilidade total**: `RTs = LAIs ÷ Ks` (e `LLs ÷ Ks` depois do imposto)
-11. **Rentabilidade mensal**: `RMs = RTs ÷ ns` (média simples, como na apresentação original)
-12. **Comparação**: `RMs` contra `rRef`
+11. **Rentabilidade mensal** (valor principal, taxa composta equivalente): `RMs = (1 + RTs)^(1 ÷ ns) − 1`. A **média simples** `RTs ÷ ns` aparece ao lado, como informação complementar.
+12. **Comparação com o CDI**: `RMs` contra `CDIm = (1 + CDIa)^(1 ÷ 12) − 1`
 
 ### Investimento financiado (SAC)
 
@@ -123,15 +123,15 @@ Exemplo da apresentação original, à vista, sem manutenção mensal e sem comi
 | Honorários e débitos | R$ 11.600 |
 | **Capital investido (`K`)** | **R$ 84.000** |
 
-| Cenário | Venda (`P`) | Prazo (`n`) | Venda líquida (`V`, corretagem de 5%) | Lucro antes do imposto | Rentabilidade total | Ao mês |
-|---|---|---|---|---|---|---|
-| Acelerado | R$ 130.000 | 8 meses | R$ 123.500 | R$ 39.500 | 47,0% | 5,9% |
-| Planejado | R$ 125.000 | 10 meses | R$ 118.750 | R$ 34.750 | 41,4% | 4,1% |
-| Estendido | R$ 115.000 | 12 meses | R$ 109.250 | R$ 25.250 | 30,1% | 2,5% |
+| Cenário | Venda (`P`) | Prazo (`n`) | Venda líquida (`V`, corretagem de 5%) | Lucro antes do imposto | Rentabilidade total | Ao mês (composta) | Ao mês (simples) |
+|---|---|---|---|---|---|---|---|
+| Acelerado | R$ 130.000 | 8 meses | R$ 123.500 | R$ 39.500 | 47,0% | 4,9% | 5,9% |
+| Planejado | R$ 125.000 | 10 meses | R$ 118.750 | R$ 34.750 | 41,4% | 3,5% | 4,1% |
+| Estendido | R$ 115.000 | 12 meses | R$ 109.250 | R$ 25.250 | 30,1% | 2,2% | 2,5% |
+
+A apresentação original mostrava a média simples. A plataforma mostra a taxa composta como valor principal, porque é a forma comparável ao CDI.
 
 ## Pendências
 
 - Validar as fórmulas com a calculadora original da Efetive ("v9").
 - Validar com um contador a regra do ganho de capital (custos dedutíveis e isenções).
-- Rentabilidade mensal: manter a média simples ou usar a taxa composta equivalente, `(1 + RTs)^(1/ns) − 1`.
-- Sistema de amortização: SAC, Price ou ambos.

@@ -15,6 +15,7 @@
 - [Acompanhamento do investidor](RF-Acompanhamento-do-Investidor)
 - [Notificações](RF-Notificações)
 - [Suporte e administração](RF-Suporte-e-Administração)
+- [Portfólio do assessor](RF-Portfólio-do-Assessor)
 - [Calculadora de viabilidade](Calculadora-de-Viabilidade)
 
 **Qualidade e negócio**

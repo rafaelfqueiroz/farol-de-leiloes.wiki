@@ -10,7 +10,7 @@ O PRD descreve o produto, não a implementação. Documentos técnicos (arquitet
 
 | Item | Valor |
 |---|---|
-| Versão | 0.1 (rascunho inicial) |
+| Versão | 0.2 (questões Q-01 a Q-08, Q-11 a Q-14, Q-19 e Q-20 respondidas) |
 | Última atualização | 29/10/2026 |
 | Responsável | Rafael Queiroz |
 | Base | Decisões do responsável + apresentação "Plataforma Arremate Efetive" (Leilões Efetive) |

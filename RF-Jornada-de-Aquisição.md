@@ -14,9 +14,15 @@ A jornada conduz a compra de um imóvel para um investidor, do lance até a vend
 
 Depois da última fase aplicável, a jornada fica **encerrada**.
 
-Os itens de checklist de cada fase seguem o processo mapeado pela Efetive, que ainda não foi recebido (TBD). Até lá, valem os itens de referência abaixo:
+### Ordem das fases
 
-| Fase | Itens de referência |
+As fases seguem a ordem da tabela, com **uma exceção**: **Desocupar** pode começar assim que o **Arremate** termina e correr **em paralelo** com **Regularizar**. **Reformar** só começa quando Regularizar e Desocupar (se não tiver sido pulada) terminarem.
+
+### Checklist padrão
+
+Os itens abaixo são o **checklist padrão** de cada fase. Serão revistos quando o processo mapeado pela Efetive for recebido.
+
+| Fase | Itens do checklist |
 |---|---|
 | Arremate | Checklist do lance; pagamento ou assinatura do financiamento; comprovantes. |
 | Regularizar | ITBI pago; escritura; registro em cartório; matrícula no nome do comprador. |
@@ -40,7 +46,7 @@ Os itens de checklist de cada fase seguem o processo mapeado pela Efetive, que a
 |---|---|---|---|
 | RF-JOR-01 | Iniciar uma jornada para um cliente, a partir de uma oportunidade do Radar ou de qualquer imóvel da busca. | A, AU | F2 |
 | RF-JOR-02 | Ao iniciar, anexar uma simulação da calculadora de viabilidade, que passa a ser o **plano** da jornada (custos e cenários previstos). | A, AU | F2 |
-| RF-JOR-03 | A jornada segue sempre as fases padrão, na ordem padrão. | A, AU | F2 |
+| RF-JOR-03 | A jornada segue sempre as fases padrão, na ordem padrão, permitindo que Desocupar corra em paralelo com Regularizar (ver [Ordem das fases](#ordem-das-fases)). | A, AU | F2 |
 | RF-JOR-04 | Marcar **Desocupar**, **Reformar** ou **Vender** como **pulada**, com uma justificativa opcional. A decisão é de quem conduz a jornada e pode ser desfeita enquanto a fase não começou. | A, AU | F2 |
 | RF-JOR-05 | Respeitar o limite de jornadas em andamento: 3 para o investidor autoassessorado; para o assessor, o limite do plano. | A, AU | F2 |
 
@@ -53,8 +59,8 @@ Os itens de checklist de cada fase seguem o processo mapeado pela Efetive, que a
 | RF-JOR-08 | Marcar e desmarcar os itens do checklist de cada fase. | A, AU | F2 |
 | RF-JOR-09 | Concluir a fase atual e avançar para a próxima, com uma observação opcional para o investidor. | A, AU | F2 |
 | RF-JOR-10 | No **Arremate**, registrar o resultado do lance. Se o lance não for vencedor, a jornada é encerrada com o resultado "lance não vencedor". | A, AU | F2 |
-| RF-JOR-11 | Mostrar para cada fase o **prazo médio**, calculado a partir das fases concluídas na plataforma, e o tempo decorrido. | A, AU, I | F2 |
-| RF-JOR-12 | Indicar se a fase está **no prazo** ou **atrasada** (tempo decorrido maior que o prazo médio) e mostrar a previsão de conclusão. | A, AU, I | F2 |
+| RF-JOR-11 | O **prazo médio** de cada fase é calculado a partir das jornadas **encerradas de quem conduz** (o escritório do assessor ou o investidor autoassessorado). Ele só é exibido depois que quem conduz tiver **5 ou mais jornadas encerradas**. Antes disso, nenhum prazo médio é exibido. | A, AU, I | F2 |
+| RF-JOR-12 | Quando houver prazo médio, indicar se a fase está **no prazo** ou **atrasada** (tempo decorrido maior que o prazo médio) e mostrar a previsão de conclusão. Sem prazo médio, mostrar apenas o tempo decorrido. | A, AU, I | F2 |
 | RF-JOR-13 | Manter o histórico de todas as alterações da jornada, com data e autor. | A, AU | F2 |
 
 ### Documentos, fotos e custos
@@ -81,8 +87,4 @@ Os itens de checklist de cada fase seguem o processo mapeado pela Efetive, que a
 | RF-JOR-21 | Ver todas as jornadas em andamento com cliente, imóvel, fase atual, situação do prazo e próxima ação. | A, AU | F2 |
 | RF-JOR-22 | Filtrar as jornadas por cliente, fase e situação do prazo (no prazo ou atrasada). | A | F2 |
 
-## Pendências
-
-- Se **Desocupar** pode correr **em paralelo** com **Regularizar**, como na apresentação original, ou se as fases são sempre sequenciais.
-- Prazo médio quando ainda não há jornadas suficientes na plataforma para calculá-lo.
-- Itens de checklist definitivos de cada fase (processo mapeado da Efetive).
+Os prazos médios do assessor também alimentam o [Portfólio do assessor](RF-Portfólio-do-Assessor).

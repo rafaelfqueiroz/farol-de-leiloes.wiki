@@ -14,7 +14,7 @@
 | ID | Requisito |
 |---|---|
 | RNF-05 | Disponibilidade mínima de **99,5% ao mês**, sem contar manutenções programadas e avisadas com antecedência. |
-| RNF-06 | Metas de tempo de resposta: TBD. |
+| RNF-06 | Tempo de resposta, para 95% das requisições, em celular com rede 4G: **busca e páginas de imóvel em até 2 segundos**; **painéis e jornadas em até 3 segundos**. |
 
 ## Usabilidade e acessibilidade
 
@@ -43,6 +43,8 @@
 | RNF-17 | O isolamento vale também para empresas ligadas à operação da plataforma que atuem como assessoras: elas têm o mesmo acesso de qualquer outro assessor. |
 | RNF-18 | O investidor vê todas as **suas** jornadas, de todos os assessores, e nada além disso. |
 | RNF-19 | Todo acesso da administração da plataforma a dados de clientes fica registrado e só acontece para atender a um pedido de suporte (ver RF-ADM-06). |
+| RNF-28 | O [portfólio público do assessor](RF-Portfólio-do-Assessor) mostra apenas **números agregados**. Nenhum dado permite identificar um cliente, um imóvel ou uma jornada específica. |
+| RNF-29 | Um membro removido de um escritório perde imediatamente o acesso aos dados do escritório. |
 
 ## Privacidade (LGPD)
 
@@ -52,7 +54,7 @@
 | RNF-21 | Política de privacidade e termos de uso aceitos no cadastro, com indicação das finalidades de uso dos dados. |
 | RNF-22 | O titular pode pedir acesso, correção, portabilidade e exclusão dos seus dados. |
 | RNF-23 | O tratamento de dados de terceiros (análise jurídica) deve ser validado por um advogado antes do lançamento da F1. **Ainda não foi feito.** |
-| RNF-24 | Prazo de retenção de dados e documentos depois do encerramento da jornada e da conta: TBD. |
+| RNF-24 | Retenção: documentos de jornadas encerradas são mantidos por **5 anos** depois do encerramento, prazo em que a Receita Federal pode fiscalizar o imposto sobre ganho de capital. Os dados pessoais de contas encerradas são excluídos em até **30 dias**, salvo o que a lei obrigue a manter. **A confirmar com o advogado**, junto com o RNF-23. |
 
 ## Aspectos legais e responsabilidade
 

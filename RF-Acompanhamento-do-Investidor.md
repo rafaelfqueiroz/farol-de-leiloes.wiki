@@ -17,8 +17,8 @@ O investidor acompanha suas compras **sem precisar perguntar à equipe**. Ele v�
 | ID | Requisito | Persona | Fase |
 |---|---|---|---|
 | RF-INV-01 | Ver a lista das suas jornadas, de todos os assessores, com imóvel, assessor, fase atual (por exemplo, "fase 4 de 5") e situação do prazo. | I, AU | F2 |
-| RF-INV-02 | Ver a linha do tempo da jornada: cada fase com estado, prazo médio, tempo real e previsão de conclusão. Fases puladas aparecem como tal. | I, AU | F2 |
-| RF-INV-03 | Ver a fase atual em destaque, com o dia corrente em relação ao prazo previsto (por exemplo, "dia 18 de 45 previstos") e a data prevista de conclusão. | I, AU | F2 |
+| RF-INV-02 | Ver a linha do tempo da jornada: cada fase com estado, tempo real e, quando disponível (RF-JOR-11), prazo médio e previsão de conclusão. Fases puladas aparecem como tal. | I, AU | F2 |
+| RF-INV-03 | Ver a fase atual em destaque, com os dias decorridos e, quando houver prazo médio, o dia corrente em relação ao previsto (por exemplo, "dia 18 de 45 previstos") e a data prevista de conclusão. | I, AU | F2 |
 | RF-INV-04 | Ver as mensagens da jornada em ordem cronológica: uma a cada avanço de fase, explicando o que acontece na nova fase e o prazo previsto, e as observações do assessor. | I, AU | F2 |
 | RF-INV-05 | Ver e baixar os documentos e fotos da jornada, organizados por fase. | I, AU | F2 |
 | RF-INV-06 | Ver a análise jurídica que fundamentou a compra. | I, AU | F2 |
@@ -31,7 +31,7 @@ O investidor acompanha suas compras **sem precisar perguntar à equipe**. Ele v�
 | RF-INV-08 | Ver a **composição do capital**: arrematação, ITBI e registro, desocupação, reforma, honorários e débitos, e o total. | I, AU | F2 |
 | RF-INV-09 | Ver quanto **já foi aportado** e quanto **falta aportar**, com o motivo (por exemplo, "falta R$ 18.000 da reforma"). | I, AU | F2 |
 | RF-INV-10 | Ver os **três cenários de venda** (acelerado, planejado e estendido) com preço de venda, prazo, lucro e rentabilidade mensal. | I, AU | F2 |
-| RF-INV-11 | Ver a rentabilidade mensal comparada com a de uma aplicação de renda fixa de referência. | I, AU | F2 |
+| RF-INV-11 | Ver a rentabilidade mensal comparada com a do **CDI** no mesmo período (ver [Calculadora](Calculadora-de-Viabilidade)). | I, AU | F2 |
 | RF-INV-12 | Os números se atualizam automaticamente conforme o assessor registra custos e aportes reais. | I, AU | F2 |
 
 ### Painel financeiro (objetivo residencial)
@@ -53,7 +53,4 @@ O investidor acompanha suas compras **sem precisar perguntar à equipe**. Ele v�
 | ID | Requisito | Persona | Fase |
 |---|---|---|---|
 | RF-INV-17 | O assessor vê os mesmos painéis que o cliente, para as jornadas que conduz. | A | F2 |
-
-## Pendências
-
-- Qual aplicação de renda fixa serve de referência (por exemplo, CDI ou Selic) e com que frequência a taxa é atualizada.
+| RF-INV-18 | Depois que o vínculo com um assessor termina, o investidor continua vendo, somente para leitura, as jornadas encerradas desse assessor (ver RF-CON-10). | I | F2 |

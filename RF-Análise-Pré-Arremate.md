@@ -27,6 +27,7 @@ A análise pré-arremate acontece **antes** da jornada de aquisição. Ela reún
 | RF-BUS-09 | Ativar alertas em um filtro salvo para ser avisado de imóveis novos e mudanças (ver [Notificações](RF-Notificações)). | Todas | F1 |
 | RF-BUS-10 | Criar lembretes para datas de um imóvel, como abertura de proposta ou data do leilão, escolhendo a antecedência. | Todas | F1 |
 | RF-BUS-11 | Enviar um imóvel da busca direto para a calculadora de viabilidade, com os dados do imóvel já preenchidos. | Todas | F1 |
+| RF-BUS-12 | A busca (RF-BUS-01 a RF-BUS-06) e as páginas dos imóveis são **públicas**, sem login. Favoritos, filtros salvos, alertas, lembretes e calculadora exigem conta; ao tentar usá-los, o visitante é convidado a entrar ou criar conta. | Visitante, todas | F1 |
 
 ---
 
@@ -70,9 +71,7 @@ O Radar cruza **todo dia** os imóveis da Caixa com cada perfil ativo e calcula 
 | RF-RAD-07 | De uma oportunidade, abrir com um toque a calculadora de viabilidade e a análise do imóvel. | A, AU | F1 |
 | RF-RAD-08 | Iniciar uma jornada de aquisição a partir de uma oportunidade, para um cliente. | A, AU | F2 |
 
-### Regra de encaixe (proposta)
-
-> **Proposta para validação.** O critério de "precisa de financiamento" e os pesos ainda precisam ser confirmados.
+### Regra de encaixe
 
 1. **Critérios eliminatórios**: o imóvel fica de fora se não atender a qualquer um destes:
    - localização fora das cidades do perfil;
@@ -83,10 +82,10 @@ O Radar cruza **todo dia** os imóveis da Caixa com cada perfil ativo e calcula 
 
 | Critério | Pontuação do critério (0 a 1) | Peso |
 |---|---|---|
-| Desconto | 1 se o desconto for maior ou igual ao mínimo do perfil; senão, desconto ÷ desconto mínimo | TBD |
-| Tipo de imóvel | 1 se o tipo estiver no perfil; senão, 0 | TBD |
-| Bairro | 1 se o bairro estiver no perfil ou se o perfil não definir bairros; senão, 0 | TBD |
-| Folga no preço | 1 − (preço ÷ preço máximo), limitado entre 0 e 1 | TBD |
+| Desconto | 1 se o desconto for maior ou igual ao mínimo do perfil; senão, desconto ÷ desconto mínimo | 40% |
+| Tipo de imóvel | 1 se o tipo estiver no perfil; senão, 0 | 30% |
+| Bairro | 1 se o bairro estiver no perfil ou se o perfil não definir bairros; senão, 0 | 20% |
+| Folga no preço | 1 − (preço ÷ preço máximo), limitado entre 0 e 1 | 10% |
 
 `Encaixe = Σ(peso × pontuação) ÷ Σ(pesos)`
 
