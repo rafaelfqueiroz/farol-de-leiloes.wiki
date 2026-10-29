@@ -1,0 +1,137 @@
+# Calculadora de viabilidade (`RF-CAL`)
+
+A calculadora responde: **vale a pena dar esse lance?** Para quem investe, mostra o lucro e a rentabilidade em três cenários de venda. Para quem vai morar, mostra o custo total e quanto se economiza em relação ao mercado. Ela funciona com pagamento à vista ou financiado.
+
+> **Proposta para validação.** As fórmulas abaixo foram escritas para este PRD, porque a calculadora original da Efetive ainda não foi recebida. Elas reproduzem os números da apresentação original (ver [Exemplo](#exemplo)). Devem ser validadas com a Efetive e, na parte tributária, com um contador. Todas as taxas são **parâmetros** com valor padrão e podem ser alteradas em cada simulação.
+
+## Histórias de usuário
+
+- Como **buscador**, quero saber, antes do lance, se o imóvel compensa para o meu objetivo.
+- Como **assessor**, quero comparar cenários de venda e mostrar ao cliente o retorno esperado.
+- Como **investidor**, quero que a projeção use os custos reais à medida que a compra avança.
+
+## Requisitos
+
+| ID | Requisito | Persona | Fase |
+|---|---|---|---|
+| RF-CAL-01 | Simular um imóvel a partir da busca ou do Radar, com valor de avaliação, preço e modalidade já preenchidos. | Todas | F1 |
+| RF-CAL-02 | Simular também um imóvel informado manualmente. | Todas | F1 |
+| RF-CAL-03 | Escolher o objetivo: **investimento** (revenda) ou **residencial**. | Todas | F1 |
+| RF-CAL-04 | Escolher a forma de pagamento: **à vista** ou **financiado**. | Todas | F1 |
+| RF-CAL-05 | Calcular os resultados conforme as [fórmulas](#fórmulas) e mostrá-los à medida que as entradas mudam. | Todas | F1 |
+| RF-CAL-06 | No objetivo investimento, calcular **três cenários de venda**: acelerado, planejado e estendido, cada um com preço e prazo próprios. | Todas | F1 |
+| RF-CAL-07 | Mostrar os resultados antes e depois do imposto sobre ganho de capital. | Todas | F1 |
+| RF-CAL-08 | Comparar a rentabilidade mensal com a da renda fixa de referência. | Todas | F1 |
+| RF-CAL-09 | Salvar, nomear, reabrir e excluir simulações. | Todas | F1 |
+| RF-CAL-10 | Anexar uma simulação a uma jornada como **plano** (ver [Jornada](RF-Jornada-de-Aquisição)). | A, AU | F2 |
+| RF-CAL-11 | Durante a jornada, recalcular os resultados usando o valor **real** de cada custo já registrado e o valor **previsto** dos demais. | A, AU, I | F2 |
+| RF-CAL-12 | O administrador define os valores padrão dos parâmetros (corretagem, alíquota do ganho de capital, taxa de referência). | Adm | F1 |
+| RF-CAL-13 | Limite de simulações por plano: TBD. | — | TBD |
+
+## Entradas
+
+### Imóvel e aquisição
+
+| Símbolo | Entrada | Observação |
+|---|---|---|
+| `A` | Valor de avaliação | Informado pela Caixa |
+| `L` | Valor do lance (preço de aquisição) | |
+| `VM` | Valor de mercado estimado | Usado no objetivo residencial |
+| `cL` | Comissão do leiloeiro (% de `L`) | 0 quando a modalidade não tiver leiloeiro |
+| `tITBI` | Alíquota do ITBI (% da base) | Varia por município |
+| `BITBI` | Base de cálculo do ITBI | Padrão: `L`. Pode ser alterada quando o município usar outra base |
+| `R` | Escritura e registro | Valor informado |
+| `D` | Débitos a cargo do comprador (IPTU, condomínio etc.) | Conforme o edital |
+| `Dsc` | Custo de desocupação | 0 se o imóvel estiver vazio |
+| `Rf` | Custo de reforma | |
+| `H` | Honorários de assessoria | |
+| `Mm` | Custo mensal de manutenção até a venda (condomínio, IPTU, contas) | |
+
+### Financiamento (somente se financiado)
+
+| Símbolo | Entrada | Observação |
+|---|---|---|
+| `e` | Entrada (% de `L`) | |
+| `i` | Taxa de juros mensal | |
+| `N` | Prazo do financiamento, em meses | |
+| — | Sistema de amortização | Proposta: SAC |
+
+### Venda (somente no objetivo investimento)
+
+| Símbolo | Entrada | Valor padrão |
+|---|---|---|
+| `Ps`, `ns` | Preço de venda e prazo até a venda (meses) em cada cenário `s` ∈ {acelerado, planejado, estendido} | — |
+| `cV` | Corretagem na venda (% de `Ps`) | 5% |
+| `tGC` | Alíquota do imposto sobre ganho de capital | 15% |
+| `rRef` | Rentabilidade mensal da renda fixa de referência | Parâmetro do administrador |
+
+## Fórmulas
+
+### Comuns
+
+1. **Desconto sobre a avaliação**: `Desconto = 1 − L ÷ A`
+2. **Custo de aquisição**: `CA = L + cL·L + tITBI·BITBI + R + D + Dsc + Rf + H`
+3. **Manutenção até a venda**: `Ms = Mm · ns`
+
+### Investimento à vista
+
+4. **Capital investido**: `Ks = CA + Ms`
+5. **Valor líquido da venda**: `Vs = Ps · (1 − cV)`
+6. **Lucro antes do imposto**: `LAIs = Vs − Ks`
+7. **Ganho de capital tributável** (simplificado): `Gs = max(0, Vs − (L + cL·L + tITBI·BITBI + R + Rf))`
+8. **Imposto**: `IRs = tGC · Gs`
+9. **Lucro líquido**: `LLs = LAIs − IRs`
+10. **Rentabilidade total**: `RTs = LAIs ÷ Ks` (e `LLs ÷ Ks` depois do imposto)
+11. **Rentabilidade mensal**: `RMs = RTs ÷ ns` (média simples, como na apresentação original)
+12. **Comparação**: `RMs` contra `rRef`
+
+### Investimento financiado (SAC)
+
+13. **Entrada e valor financiado**: `E = e · L` e `F = L − E`
+14. **Amortização mensal**: `Am = F ÷ N`
+15. **Saldo devedor após k parcelas**: `Sk = F − k · Am`
+16. **Parcela k**: `Pk = Am + i · S(k−1)`
+17. **Total pago em parcelas até a venda**: `ΣPs = ns · Am + i · (ns · F − Am · ns · (ns − 1) ÷ 2)`
+18. **Capital investido**: `Ks = (CA − F) + ΣPs + Ms`
+19. **Quitação do saldo na venda**: `Qs = S(ns)`
+20. **Lucro antes do imposto**: `LAIs = Vs − Qs − Ks`
+21. Imposto, lucro líquido e rentabilidades seguem as fórmulas 7 a 12.
+
+### Residencial
+
+22. **Custo total de aquisição**: `CTA = CA`
+23. **Economia em relação ao mercado**: `VM − CTA`, e em percentual `1 − CTA ÷ VM`
+24. Se financiado: **desembolso inicial** `= CA − F` e **primeira parcela** `= Am + i · F`
+
+### Durante a jornada
+
+25. Cada custo usa o valor **real** quando já foi registrado e o **previsto** quando não.
+26. **Já aportado** = soma dos aportes registrados.
+27. **Falta aportar** = `Ks` (atualizado pela regra 25) − já aportado.
+28. Ao encerrar uma jornada de investimento, o **lucro realizado** usa o preço real de venda, os custos reais e o prazo real.
+
+## Exemplo
+
+Exemplo da apresentação original, à vista, sem manutenção mensal e sem comissão do leiloeiro:
+
+| Item | Valor |
+|---|---|
+| Arrematação (`L`) | R$ 48.500 |
+| ITBI e registro | R$ 3.900 |
+| Desocupação | R$ 2.000 |
+| Reforma | R$ 18.000 |
+| Honorários e débitos | R$ 11.600 |
+| **Capital investido (`K`)** | **R$ 84.000** |
+
+| Cenário | Venda (`P`) | Prazo (`n`) | Venda líquida (`V`, corretagem de 5%) | Lucro antes do imposto | Rentabilidade total | Ao mês |
+|---|---|---|---|---|---|---|
+| Acelerado | R$ 130.000 | 8 meses | R$ 123.500 | R$ 39.500 | 47,0% | 5,9% |
+| Planejado | R$ 125.000 | 10 meses | R$ 118.750 | R$ 34.750 | 41,4% | 4,1% |
+| Estendido | R$ 115.000 | 12 meses | R$ 109.250 | R$ 25.250 | 30,1% | 2,5% |
+
+## Pendências
+
+- Validar as fórmulas com a calculadora original da Efetive ("v9").
+- Validar com um contador a regra do ganho de capital (custos dedutíveis e isenções).
+- Rentabilidade mensal: manter a média simples ou usar a taxa composta equivalente, `(1 + RTs)^(1/ns) − 1`.
+- Sistema de amortização: SAC, Price ou ambos.

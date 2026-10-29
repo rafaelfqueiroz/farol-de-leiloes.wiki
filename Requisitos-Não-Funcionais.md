@@ -1,0 +1,63 @@
+# Requisitos não funcionais
+
+## Dados e atualização
+
+| ID | Requisito |
+|---|---|
+| RNF-01 | Os imóveis da Caixa são atualizados **todo dia**, depois da publicação da lista pela Caixa. O Radar roda logo após a atualização. |
+| RNF-02 | A plataforma mostra a data e a hora da última atualização dos dados. |
+| RNF-03 | Uma falha na atualização não apaga nem invalida os dados do dia anterior. |
+| RNF-04 | A coleta de dados da Caixa respeita os termos de uso do site e evita sobrecarregá-lo, com volume e frequência de acessos limitados. |
+
+## Disponibilidade e desempenho
+
+| ID | Requisito |
+|---|---|
+| RNF-05 | Disponibilidade mínima de **99,5% ao mês**, sem contar manutenções programadas e avisadas com antecedência. |
+| RNF-06 | Metas de tempo de resposta: TBD. |
+
+## Usabilidade e acessibilidade
+
+| ID | Requisito |
+|---|---|
+| RNF-07 | Aplicação **web responsiva**, pensada primeiro para o celular. Todas as funcionalidades podem ser usadas em telas de celular e de computador. |
+| RNF-08 | Conformidade com **WCAG 2.1 nível AA**. |
+| RNF-09 | Interface em português do Brasil, valores em reais (R$) e datas no formato brasileiro. |
+| RNF-10 | Datas de leilão, prazos e lembretes usam o horário de Brasília. |
+
+## Segurança
+
+| ID | Requisito |
+|---|---|
+| RNF-11 | Senhas armazenadas com algoritmo de hash próprio para senhas. Links de recuperação de senha e de confirmação de e-mail expiram e só podem ser usados uma vez. |
+| RNF-12 | As permissões de cada persona e os limites de cada plano são verificados no servidor, não apenas na interface. |
+| RNF-13 | Um usuário só pode alterar os campos do próprio perfil que lhe cabem. Não pode alterar o próprio papel, plano ou situação da assinatura. |
+| RNF-14 | Documentos e fotos só podem ser acessados por quem conduz a jornada e pelo investidor da jornada. |
+| RNF-15 | Alterações em jornadas, custos e aportes ficam registradas com data e autor. |
+
+## Isolamento entre assessores
+
+| ID | Requisito |
+|---|---|
+| RNF-16 | Cada assessor vê **apenas os próprios clientes**, perfis, jornadas, documentos e números. Nenhum assessor vê dados de clientes de outro assessor, mesmo quando o cliente é o mesmo. |
+| RNF-17 | O isolamento vale também para empresas ligadas à operação da plataforma que atuem como assessoras: elas têm o mesmo acesso de qualquer outro assessor. |
+| RNF-18 | O investidor vê todas as **suas** jornadas, de todos os assessores, e nada além disso. |
+| RNF-19 | Todo acesso da administração da plataforma a dados de clientes fica registrado e só acontece para atender a um pedido de suporte (ver RF-ADM-06). |
+
+## Privacidade (LGPD)
+
+| ID | Requisito |
+|---|---|
+| RNF-20 | A plataforma **não cria ficha nem perfil** de ocupantes ou proprietários a partir do CPF. A consulta a processos se limita aos que estão ligados ao imóvel e à sua matrícula. |
+| RNF-21 | Política de privacidade e termos de uso aceitos no cadastro, com indicação das finalidades de uso dos dados. |
+| RNF-22 | O titular pode pedir acesso, correção, portabilidade e exclusão dos seus dados. |
+| RNF-23 | O tratamento de dados de terceiros (análise jurídica) deve ser validado por um advogado antes do lançamento da F1. **Ainda não foi feito.** |
+| RNF-24 | Prazo de retenção de dados e documentos depois do encerramento da jornada e da conta: TBD. |
+
+## Aspectos legais e responsabilidade
+
+| ID | Requisito |
+|---|---|
+| RNF-25 | **A IA aponta riscos, não dá parecer jurídico.** Toda análise gerada pela IA mostra esse aviso. Os termos de uso descrevem o papel da IA, do assessor e da plataforma. |
+| RNF-26 | Projeções e cenários da calculadora e do painel financeiro mostram que são **estimativas**, não promessa de resultado nem recomendação de investimento. |
+| RNF-27 | A plataforma não executa lances nem pagamentos à Caixa e deixa isso claro ao usuário. |
