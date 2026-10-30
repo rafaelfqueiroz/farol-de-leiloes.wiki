@@ -46,7 +46,7 @@ O investidor acompanha suas compras **sem precisar perguntar à equipe**. Ele v�
 |---|---|---|---|
 | RF-INV-14 | Ver a **carteira** com todos os imóveis do investidor, de todos os assessores e das jornadas autoassessoradas. | I, AU | F2 |
 | RF-INV-15 | Ver os totais da carteira: patrimônio em operação (aportado nas jornadas em andamento), lucro previsto, lucro já realizado e rentabilidade média mensal. O lucro e a rentabilidade realizados consideram só jornadas concluídas **com venda**; jornadas canceladas, de lance não vencedor e encerradas sem venda ficam de fora. | I, AU | F2 |
-| RF-INV-16 | Ver uma tabela com cada imóvel: fase, andamento, situação do prazo, valor aportado, lucro previsto ou realizado e rentabilidade mensal. | I, AU | F2 |
+| RF-INV-16 | Ver uma tabela com cada imóvel: fase, andamento, situação do prazo, valor aportado, lucro previsto ou realizado e rentabilidade mensal. Jornadas **canceladas** aparecem com o resultado "cancelada" e o valor aportado, fora de todos os totais; jornadas de lance não vencedor não aparecem. | I, AU | F2 |
 
 ### Visão do assessor
 

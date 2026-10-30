@@ -138,7 +138,7 @@ The product owner settled every gap the specs found (PRD decisions D-41 to D-58,
 
 | Gap | Decision | Specs affected |
 |---|---|---|
-| Cancelling or abandoning a journey | D-41: cancel with a required reason; frees the slot; excluded from averages, holdings and portfolio | SPEC-016, SPEC-019, SPEC-022, SPEC-027 |
+| Cancelling or abandoning a journey | D-41: cancel with a required reason; frees the slot; excluded from averages, realized figures and portfolio; listed in holdings outside totals (D-61) | SPEC-016, SPEC-019, SPEC-022, SPEC-027 |
 | Actual vs forecast costs (RF-CAL-11, formula 25) | D-42: category stays open until marked settled; max(actual, forecast) while open | SPEC-018, SPEC-014, SPEC-021 |
 | Skipping Vender on an investment journey | D-43: closes as "encerrada sem venda", no realized profit | SPEC-018, SPEC-022, SPEC-027 |
 | Key-delivery date when Desocupar is skipped | D-44: the conductor enters it when closing | SPEC-018 |

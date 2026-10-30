@@ -12,7 +12,7 @@ O PRD é dividido em **especificações** (unidades de implementação, em ingl�
 
 | Item | Valor |
 |---|---|
-| Versão | 0.3 (lacunas das specs resolvidas: D-41 a D-58) |
+| Versão | 0.3 (lacunas das specs resolvidas: D-41 a D-62) |
 | Última atualização | 30/10/2026 |
 | Responsável | Rafael Queiroz |
 | Base | Decisões do responsável + apresentação "Plataforma Arremate Efetive" (Leilões Efetive) |

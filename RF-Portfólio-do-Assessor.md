@@ -16,7 +16,7 @@
 | RF-POR-02 | O portfólio mostra o **prazo médio por fase** do escritório, calculado como no RF-JOR-11 e exibido somente depois de **5 ou mais jornadas encerradas**, no sentido do RF-JOR-11. | B | F3 |
 | RF-POR-03 | O portfólio mostra a **quantidade de jornadas encerradas** na plataforma, no sentido do RF-JOR-11: jornadas de lance não vencedor e canceladas não entram. | B | F3 |
 | RF-POR-04 | O portfólio mostra a **rentabilidade média realizada** das jornadas de investimento encerradas **com venda**, ao mês (taxa composta), agregada de forma que nenhum cliente possa ser identificado (RNF-28). | B | F3 |
-| RF-POR-05 | Depois que uma jornada é encerrada, o investidor pode **avaliar o assessor** com uma nota e um comentário. O portfólio mostra a nota média e os comentários. | I, B | F3 |
+| RF-POR-05 | Depois que uma jornada é **concluída** (não vale para jornadas canceladas nem de lance não vencedor), o investidor pode **avaliar o assessor** com uma nota e um comentário. O portfólio mostra a nota média e os comentários. | I, B | F3 |
 | RF-POR-06 | O buscador pode **contratar** um assessor a partir do portfólio: TBD. | B, A | TBD |
 | RF-POR-07 | O portfólio é **opcional** para o escritório (opt-in): a página só fica pública depois que o escritório decide publicá-la, e ele pode despublicá-la quando quiser. | A | F3 |
 

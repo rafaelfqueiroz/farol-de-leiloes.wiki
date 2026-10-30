@@ -97,3 +97,7 @@
 | D-56 | 30/10/2026 | Cupom desconta **só a primeira cobrança**, e cada assinante usa um mesmo cupom **uma vez**. |
 | D-57 | 30/10/2026 | Portfólio do assessor é **opcional (opt-in)**: a página só fica pública depois que o escritório decide publicá-la, e ele pode despublicá-la quando quiser. Responde a Q-23. |
 | D-58 | 30/10/2026 | Os 19 valores introduzidos pelas specs (ver [índice de specs](Specs)) estão **aprovados** como escritos. Os que as specs marcam como configuração continuam configuráveis. |
+| D-59 | 30/10/2026 | Uma jornada pode ser **cancelada a qualquer momento**, inclusive depois de um lance vencedor. O cancelamento **não pode ser desfeito**. |
+| D-60 | 30/10/2026 | Jornada cancelada **não gera extrato final**. O investidor continua vendo os custos registrados até o cancelamento. |
+| D-61 | 30/10/2026 | Na carteira, jornadas canceladas aparecem como linha "cancelada" com o valor aportado, **fora de todos os totais**. Jornadas de lance não vencedor não aparecem. |
+| D-62 | 30/10/2026 | Só jornadas **concluídas** podem ser avaliadas no portfólio. Jornadas canceladas e de lance não vencedor não recebem avaliação. |
