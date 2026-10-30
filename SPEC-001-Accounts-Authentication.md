@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Draft |
 | **Issue** | [#1](https://github.com/rafaelfqueiroz/farol-de-leiloes/issues/1) |
-| **PRD source** | [Contas, papéis e planos](RF-Contas-e-Planos) (RF-CON-01–05), [Requisitos não funcionais](Requisitos-Não-Funcionais) (RNF-11, RNF-13) |
+| **PRD source** | [Contas, papéis e planos](RF-Contas-e-Planos) (RF-CON-01–05), [Requisitos não funcionais](Requisitos-Não-Funcionais) (RNF-11, RNF-13), [Decisões](Questões-em-Aberto-e-Decisões) (D-45, D-55) |
 | **Depends on** | — |
 | **Required by** | [SPEC-002](SPEC-002-Access-Control-Isolation), [SPEC-007](SPEC-007-Favorites-Saved-Filters-Reminders), [SPEC-008](SPEC-008-Email-Notifications-Digest), [SPEC-009](SPEC-009-Support-Account-Admin), [SPEC-010](SPEC-010-Privacy-Data-Rights), [SPEC-011](SPEC-011-Offices-Members-Clients), [SPEC-012](SPEC-012-Plans-Subscriptions), [SPEC-014](SPEC-014-Viability-Calculator) |
 | **Milestone** | M0 |
@@ -13,7 +13,7 @@
 
 The account: one login per person, created with email and password or with Google, with email confirmation, password recovery and a small editable profile. Every other spec hangs its data and permissions on it.
 
-The account is an identity, and that is all it is. One account changes persona over time: it starts as a searcher, becomes an investor when an advisor registers it as a client (SPEC-011), becomes an advisor when its *escritório* (advisor office) subscribes to a plan (SPEC-012), and can be several of these at once. Each of those changes grants access to paid features or to other people's data. So the account itself must never be able to grant them. This is RNF-13, and it shaped the spec. The profile form accepts a short, closed list of fields and rejects everything else. A session proves who the person is and nothing more. Personas, office membership, plan and admin capability are checked against current server-side state on every request (SPEC-002, BR-002-15). A removed office member therefore loses access on their next request, not when a token expires (RNF-29).
+The account is an identity, and that is all it is. One account changes persona over time: it starts as a searcher, becomes an investor when it accepts an advisor's client invitation (SPEC-011, D-45), becomes an advisor when its *escritório* (advisor office) subscribes to a plan (SPEC-012), and can be several of these at once. Each of those changes grants access to paid features or to other people's data. So the account itself must never be able to grant them. This is RNF-13, and it shaped the spec. The profile form accepts a short, closed list of fields and rejects everything else. A session proves who the person is and nothing more. Personas, office membership, plan and admin capability are checked against current server-side state on every request (SPEC-002, BR-002-15). A removed office member therefore loses access on their next request, not when a token expires (RNF-29).
 
 The second constraint is that two sign-in methods meet on one email address. Google sign-in and email/password lead to the same account, and the rule that links them is where account takeover happens. If someone pre-registers a victim's email with a password of their own, and Google later links to that account, the attacker keeps a working password. The linking rule closes that gap.
 
@@ -24,7 +24,7 @@ The second constraint is that two sign-in methods meet on one email address. Goo
 | ID | Rule |
 |---|---|
 | BR-001-01 | An account is identified by one email address. Email addresses are unique without regard to letter case, and leading or trailing spaces are ignored. One email can never belong to two accounts (RF-CON-01, RF-CON-02). |
-| BR-001-02 | Sign-up with email and password requires a name, an email, a password and acceptance of the current terms of use and privacy policy (SPEC-010, BR-010-01) (RF-CON-01). |
+| BR-001-02 | Sign-up with email and password requires a name, an email, a password and acceptance of the current terms of use and privacy policy (SPEC-010, BR-010-01) (RF-CON-01). The sign-up screen also offers the optional WhatsApp consent, which is not needed to create the account (SPEC-010, BR-010-27, D-55). |
 | BR-001-03 | Every new account starts with the **searcher** persona only, and with no other persona, office membership, plan or admin capability. This holds however the account was created: email and password, Google, or acceptance of an advisor's invitation (SPEC-011) (RF-CON-05). |
 
 ## Email confirmation
@@ -41,7 +41,7 @@ The second constraint is that two sign-in methods meet on one email address. Goo
 | ID | Rule |
 |---|---|
 | BR-001-08 | Google sign-in is accepted only when Google reports the email as verified. Otherwise sign-in is refused and the person is told to use email and password (RF-CON-02). |
-| BR-001-09 | Google sign-in with an email that has no account creates a new account once the person accepts the current terms (SPEC-010, BR-010-01). The account starts with its email already confirmed (RF-CON-02). |
+| BR-001-09 | Google sign-in with an email that has no account creates a new account once the person accepts the current terms (SPEC-010, BR-010-01), with the same optional WhatsApp consent offered (BR-001-02, D-55). The account starts with its email already confirmed (RF-CON-02). |
 | BR-001-10 | Google sign-in with an email that already has an account links Google to that account. If the account's email had **not** been confirmed, linking confirms it, deletes its existing password and ends all its sessions. Whoever set that password never proved they owned the address (RF-CON-02). |
 | BR-001-11 | Once linked, a Google identity is matched by Google's permanent account identifier, not by email. Changing the email on either side does not move the link to another account (RF-CON-02). |
 
@@ -87,7 +87,7 @@ The second constraint is that two sign-in methods meet on one email address. Goo
 | ID | Rule |
 |---|---|
 | BR-001-29 | The profile update accepts only the fields in BR-001-25. A request that contains any other field is rejected as a whole and changes nothing. Examples: persona, role, office, plan, subscription status, email-confirmed flag, admin capability, account status, linked sign-in methods (RNF-13). |
-| BR-001-30 | Protected attributes change only through the server-side flow that owns them. Plan and subscription status change on payment-provider confirmation (SPEC-012). The investor persona changes through a client link (SPEC-011), office membership through office flows (SPEC-011), and account status through account administration (SPEC-009, BR-009-15) or account closure (SPEC-010, BR-010-14). Admin capability changes only through platform operations outside the product (RNF-13). |
+| BR-001-30 | Protected attributes change only through the server-side flow that owns them. Plan and subscription status change on payment-provider confirmation (SPEC-012). The investor persona changes through accepting a client invitation (SPEC-011, D-45), office membership through office flows (SPEC-011), and account status through account administration (SPEC-009, BR-009-15) or account closure (SPEC-010, BR-010-14). Admin capability changes only through platform operations outside the product (RNF-13). |
 | BR-001-31 | BR-001-29 covers every operation that writes to the account, not only the profile form. Sign-up, Google sign-in, email change and password operations accept no protected attribute either (RNF-13). |
 
 # Acceptance Criteria

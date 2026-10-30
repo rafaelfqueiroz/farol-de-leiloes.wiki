@@ -45,7 +45,7 @@ O investidor acompanha suas compras **sem precisar perguntar à equipe**. Ele v�
 | ID | Requisito | Persona | Fase |
 |---|---|---|---|
 | RF-INV-14 | Ver a **carteira** com todos os imóveis do investidor, de todos os assessores e das jornadas autoassessoradas. | I, AU | F2 |
-| RF-INV-15 | Ver os totais da carteira: patrimônio em operação (aportado nas jornadas em andamento), lucro previsto, lucro já realizado e rentabilidade média mensal. | I, AU | F2 |
+| RF-INV-15 | Ver os totais da carteira: patrimônio em operação (aportado nas jornadas em andamento), lucro previsto, lucro já realizado e rentabilidade média mensal. O lucro e a rentabilidade realizados consideram só jornadas concluídas **com venda**; jornadas canceladas, de lance não vencedor e encerradas sem venda ficam de fora. | I, AU | F2 |
 | RF-INV-16 | Ver uma tabela com cada imóvel: fase, andamento, situação do prazo, valor aportado, lucro previsto ou realizado e rentabilidade mensal. | I, AU | F2 |
 
 ### Visão do assessor
@@ -53,4 +53,6 @@ O investidor acompanha suas compras **sem precisar perguntar à equipe**. Ele v�
 | ID | Requisito | Persona | Fase |
 |---|---|---|---|
 | RF-INV-17 | O assessor vê os mesmos painéis que o cliente, para as jornadas que conduz. | A | F2 |
-| RF-INV-18 | Depois que o vínculo com um assessor termina, o investidor continua vendo, somente para leitura, as jornadas encerradas desse assessor (ver RF-CON-10). | I | F2 |
+| RF-INV-18 | Depois que o vínculo com um assessor termina, por iniciativa de qualquer das partes, o investidor continua vendo, somente para leitura, as jornadas encerradas desse assessor (ver RF-CON-10). | I | F2 |
+| RF-INV-19 | Uma jornada **cancelada** aparece na lista como encerrada com o resultado "cancelada", com o motivo informado por quem a conduziu, somente para leitura. Uma jornada **encerrada sem venda** mostra o extrato de custos, sem lucro realizado. | I, AU | F2 |
+| RF-INV-20 | Se o plano do escritório estiver vencido além da carência (RF-CON-21), o investidor continua tendo acesso de leitura às suas jornadas. | I | F2 |

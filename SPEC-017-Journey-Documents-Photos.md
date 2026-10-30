@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Draft |
 | **Issue** | [#17](https://github.com/rafaelfqueiroz/farol-de-leiloes/issues/17) |
-| **PRD source** | [Jornada de aquisição](RF-Jornada-de-Aquisição) (RF-JOR-14), [RNF](Requisitos-Não-Funcionais) (RNF-14, RNF-24), [Notificações](RF-Notificações) (event "Novo documento ou foto na jornada"), [Decisões](Questões-em-Aberto-e-Decisões) (D-14, D-38) |
+| **PRD source** | [Jornada de aquisição](RF-Jornada-de-Aquisição) (RF-JOR-14), [RNF](Requisitos-Não-Funcionais) (RNF-14, RNF-24), [Notificações](RF-Notificações) (event "Novo documento ou foto na jornada"), [Decisões](Questões-em-Aberto-e-Decisões) (D-14, D-38, D-41, D-53) |
 | **Depends on** | [SPEC-002](SPEC-002-Access-Control-Isolation), [SPEC-010](SPEC-010-Privacy-Data-Rights), [SPEC-016](SPEC-016-Acquisition-Journey) |
 | **Required by** | [SPEC-018](SPEC-018-Journey-Costs-Contributions), [SPEC-021](SPEC-021-Investor-Portal) |
 | **Milestone** | M5 |
@@ -39,7 +39,7 @@ Only the conductor uploads (D-14). The investor views and downloads; that experi
 | BR-017-09 | While the journey is in progress, the conductor can change a document's category and description. |
 | BR-017-10 | While the journey is in progress, the conductor can remove a document. Removal deletes the file content; the document disappears from every view, and a cost that referenced it as a receipt shows "comprovante removido". |
 | BR-017-11 | Every attach, metadata change and removal is recorded in the journey history (SPEC-016, BR-016-43) with the document's name, category and phase. The history keeps these metadata after removal, never the file content. |
-| BR-017-12 | Once the journey is closed, its documents cannot be added, changed or removed by anyone using the platform (SPEC-016, BR-016-42). |
+| BR-017-12 | Once the journey is closed — completed, lost bid or cancelled — its documents cannot be added, changed or removed by anyone using the platform (SPEC-016, BR-016-42, BR-016-51; D-41). |
 
 ## Access
 
@@ -47,7 +47,7 @@ Only the conductor uploads (D-14). The investor views and downloads; that experi
 |---|---|
 | BR-017-13 | A journey's documents can be listed, viewed and downloaded only by the conductor (every current member of the office, or the self-advised investor) and the journey's investor (RNF-14). |
 | BR-017-14 | Platform administrators have no access to journey documents, except the logged support access defined in SPEC-002 (RNF-19). |
-| BR-017-15 | Access is checked on every request, against the current state: a member removed from the office, or an investor whose link ended while the journey was in progress, is refused from that moment (RNF-29, RF-CON-10). An investor keeps read-only access to the documents of journeys that were already closed when the link ended (SPEC-011, BR-011-25; RF-CON-10, D-28). |
+| BR-017-15 | Access is checked on every request, against the current state: a member removed from the office, or an investor whose link ended while the journey was in progress, is refused from that moment (RNF-29, RF-CON-10). An investor keeps read-only access to the documents of journeys that were already closed when the link ended, whatever the outcome, cancelled included (SPEC-011, BR-011-25; RF-CON-10, D-28, D-41). |
 | BR-017-16 | Files are never served from a permanent or public address. A download is served through a link that is issued only after the access check of BR-017-13–15 and that stops working 60 seconds after it is issued (SPEC-002, BR-002-09) (RNF-14). |
 | BR-017-17 | Files are stored encrypted at rest and transferred only over encrypted connections. |
 | BR-017-18 | Documents are listed grouped by phase, newest first within a phase; images are shown with a preview, other formats by name and category. |
@@ -56,9 +56,10 @@ Only the conductor uploads (D-14). The investor views and downloads; that experi
 
 | ID | Rule |
 |---|---|
-| BR-017-19 | Documents of a closed journey — either outcome — are kept for the retention period and from the clock start defined by SPEC-010 (SPEC-010, BR-010-18 and BR-010-19: 5 years from the closing date in the Brasília calendar). The period is the single retention setting of SPEC-010 (SPEC-010, BR-010-24), pending legal confirmation (Q-21); this spec holds no setting of its own (RNF-24, D-38). |
+| BR-017-19 | Documents of a closed journey — any outcome: completed, lost bid or cancelled — are kept for the retention period and from the clock start defined by SPEC-010 (SPEC-010, BR-010-18 and BR-010-19: 5 years from the closing date in the Brasília calendar; for a cancelled journey, the closing date is the cancellation date, SPEC-016, BR-016-49, D-41). The period is the single retention setting of SPEC-010 (SPEC-010, BR-010-24), pending legal confirmation (Q-21); this spec holds no setting of its own (RNF-24, D-38). |
 | BR-017-20 | Every day this spec's purge deletes the files of each journey whose retention period has ended, from the day after the last day kept under the date rule of SPEC-010 (SPEC-010, BR-010-19, including the 29 February case), and logs as SPEC-010 requires (SPEC-010, BR-010-21). The journey keeps, for each deleted document, its metadata and the marker "removido pela política de retenção". |
 | BR-017-21 | Documents of a journey in progress are never deleted by the retention rule. |
+| BR-017-23 | Wherever a document's author is shown, a person who was removed from the office, left it, or deleted their account appears as "usuário removido" with the same number the person has in the journey history (SPEC-016, BR-016-54), never by name; the document, its metadata and its dates are kept (D-53, RNF-15). Pending legal confirmation (Q-21). |
 | BR-017-22 | Closing an investor's or a member's account does not delete documents of journeys still within the retention period; such documents are kept only for the legal obligation and handled as defined in SPEC-010 (RNF-24). |
 
 # Acceptance Criteria
@@ -77,7 +78,9 @@ Only the conductor uploads (D-14). The investor views and downloads; that experi
 - [ ] Changing a document's category is recorded in the history with previous and new values.
 - [ ] Every write attempt on documents of a closed journey is refused.
 - [ ] A journey closed on 15 May 2027 keeps its documents through 15 May 2032 and has them deleted on 16 May 2032 (Brasília dates); the journey then shows each document as "removido pela política de retenção".
-- [ ] A journey closed by a lost bid follows the same retention as one closed after the sale.
+- [ ] A journey closed by a lost bid, or cancelled, follows the same retention as one closed after the sale; for a journey cancelled on 15 May 2027 the documents are kept through 15 May 2032 and deleted on 16 May 2032.
+- [ ] Every write to the documents of a cancelled journey is refused; the conductor and the journey's investor can still list and download them; an investor whose link ended can still download them.
+- [ ] After the member who uploaded a photo is removed from the office, the document list and the history show "usuário removido 1" as author instead of the name, and the photo remains.
 - [ ] A journey in progress for more than 5 years keeps all its documents.
 - [ ] Changing the retention setting changes the deletion date of closed journeys whose documents have not yet been deleted.
 - [ ] A HEIC photo taken on a phone is accepted and shows a preview to the investor on desktop and mobile.
@@ -105,5 +108,5 @@ Only the conductor uploads (D-14). The investor views and downloads; that experi
 | DL-017-04 | **The conductor can remove a document while the journey is in progress, and removal deletes the content.** | No removal; soft-delete keeping the content | A file uploaded to the wrong client's journey exposes one investor's data to another; keeping the content, even hidden, prolongs that exposure. The history keeps the fact of the removal (RF-JOR-13). Closed journeys stay immutable so the retained evidence cannot be pruned. **Spec-level.** |
 | DL-017-05 | **Short-lived download links (60 seconds, the lifetime owned by SPEC-002, DL-002-06), issued after a per-request access check.** | Permanent private links; links valid for hours; 5 minutes | RNF-14 and RNF-29 require access to end immediately when a member is removed or a link ends. A long-lived link outlives the permission it was issued under; 60 seconds is enough to start a download, since the link only has to be opened, not to finish the transfer. The value is SPEC-002's, not repeated as a second choice here. |
 | DL-017-06 | **One notification per upload action, not per file.** | One notification per file; daily digest | D-37 sends journey events individually, at the moment they happen; but 30 photos of one visit as 30 messages is noise the investor will mute. One message per action keeps "individual, when it happens" without the flood. **Spec-level.** |
-| DL-017-07 | **Retention follows SPEC-010: it counts from the closing date for both outcomes, and the period is SPEC-010's single setting (SPEC-010, DL-010-05).** | Count from the sale date; keep lost-bid documents for a shorter time; a separate setting for journey documents | RNF-24 ties retention to "encerramento". A lost-bid journey may still hold payment receipts (the auction deposit) that matter for tax purposes. D-38 is pending confirmation by a lawyer, so a single setting avoids a data migration if the period changes. A second setting here could drift from the one SPEC-010 records in the legal validation (SPEC-010, BR-010-26). |
+| DL-017-07 | **Retention follows SPEC-010: it counts from the closing date for every outcome — completed, lost bid and cancelled — and the period is SPEC-010's single setting (SPEC-010, DL-010-05)** (D-41). | Count from the sale date; keep lost-bid or cancelled-journey documents for a shorter time; a separate setting for journey documents | RNF-24 ties retention to "encerramento". A lost-bid or cancelled journey may still hold payment receipts (the auction deposit, a paid ITBI) that matter for tax purposes; D-41 says a cancelled journey is read-only like any closed one, so it follows the same clock. D-38 is pending confirmation by a lawyer, so a single setting avoids a data migration if the period changes. A second setting here could drift from the one SPEC-010 records in the legal validation (SPEC-010, BR-010-26). |
 | DL-017-08 | **Journey document retention prevails over account closure until the period ends.** | Delete the investor's journey documents within 30 days of account closure | RNF-24 itself carves out "salvo o que a lei obrigue a manter", and the 5-year period exists for a legal obligation. Deleting at account closure would break the office's ability to justify a capital-gains calculation. Pending legal confirmation with RNF-23 (Q-21). |

@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Draft |
 | **Issue** | [#12](https://github.com/rafaelfqueiroz/farol-de-leiloes/issues/12) |
-| **PRD source** | [Contas e planos](RF-Contas-e-Planos) (RF-CON-06, RF-CON-13, RF-CON-14), [Modelo de negócio](Modelo-de-Negócio), [Decisões](Questões-em-Aberto-e-Decisões) (D-07, D-08, D-26, Q-15) |
+| **PRD source** | [Contas e planos](RF-Contas-e-Planos) (RF-CON-06, RF-CON-13, RF-CON-14, RF-CON-21), [Acompanhamento do investidor](RF-Acompanhamento-do-Investidor) (RF-INV-20), [Modelo de negócio](Modelo-de-Negócio), [Decisões](Questões-em-Aberto-e-Decisões) (D-07, D-08, D-26, D-41, D-47, D-48, Q-15, Q-21) |
 | **Depends on** | [SPEC-001](SPEC-001-Accounts-Authentication), [SPEC-002](SPEC-002-Access-Control-Isolation) |
 | **Required by** | [SPEC-011](SPEC-011-Offices-Members-Clients), [SPEC-016](SPEC-016-Acquisition-Journey), [SPEC-026](SPEC-026-Discount-Coupons) |
 | **Milestone** | M3 |
@@ -15,7 +15,7 @@ How an advisor office pays for the platform, and the one usage limit that paymen
 
 The constraint that shaped this spec is that **the PRD fixes the mechanics but not the numbers**. It decides that paid plans ship in F1 so limits apply from launch (D-26), that the advisor plan is bought by the office and not by a person (RF-CON-18), and that it is limited by journeys in progress (D-08). It leaves prices, tiers, the limit of each tier, and the split between free and paid features undefined (Q-15). This spec therefore treats a plan as catalog data (a name, a recurring price and an active-journey limit) and specifies everything around it: subscribing, recurring charging, changing, cancelling, what happens when payment fails, and server-side enforcement of the limit. When Q-15 is answered, filling in the catalog should need no change to these rules.
 
-The second tension is between the limit and journeys already under way. A journey is a real purchase with money in flight. Downgrades, cancellations and failed payments must never close, freeze or delete a journey that has already started. Only *starting* a new journey depends on the plan. Journey creation itself belongs to SPEC-016, which calls the limit check defined here.
+The second tension is between the limit and journeys already under way. A journey is a real purchase with money in flight. Downgrades, cancellations and failed payments must never close or delete a journey that has already started. A downgrade, a cancellation or a failed payment affects only whether a new journey can *start*. A lapse that lasts beyond a 10-day grace period also makes the office read-only, so it can no longer change anything, but nothing is deleted and investors keep seeing their journeys (D-47). Journey creation itself belongs to SPEC-016, which calls the limit check defined here.
 
 # Business rules
 
@@ -56,20 +56,27 @@ The second tension is between the limit and journeys already under way. A journe
 | BR-012-16 | **Upgrade** (moving to a plan with a higher active-journey limit) takes effect as soon as the provider confirms payment of the prorated difference. The new limit applies from that moment. (RF-CON-14) |
 | BR-012-17 | **Downgrade** (moving to a plan with a lower limit) takes effect at the start of the next billing period. The current plan and limit apply until then, and the interface shows the scheduled change and its date. (RF-CON-14) |
 | BR-012-18 | A downgrade to a limit lower than the office's current number of journeys in progress is allowed. Journeys in progress continue normally, and the office cannot start a new journey until its in-progress count is below the new limit. (RF-CON-13) |
-| BR-012-19 | **Cancelling** stops renewal. The plan stays in effect (`canceling`) until the end of the period already paid for, then becomes `lapsed`. A member can undo the cancellation before the period ends, and the subscription then keeps renewing as before. (RF-CON-14) |
+| BR-012-19 | **Cancelling** stops renewal. The plan stays in effect (`canceling`) until the end of the period already paid for, then becomes `lapsed`. A member can undo the cancellation before the period ends, and the subscription then keeps renewing as before. Apart from the refund in BR-012-29, no part of an already paid period is refunded. (RF-CON-14, D-48) |
 | BR-012-20 | **Failed renewal:** the subscription becomes `past_due` and stays in effect while the provider retries the charge. Every office member is notified by email, with a link to update the payment method. If the provider ends the subscription after its retries, it becomes `lapsed`. (RF-CON-14) |
-| BR-012-21 | **Lapsed:** the office's active-journey limit is zero. No office data is deleted or hidden. Journeys already in progress stay in progress, can still be conducted, and stay visible to their investors. Subscribing again restores a limit at once. Which other advisor capabilities need a plan in effect is TBD in the PRD (Q-15). (RF-CON-13) |
+| BR-012-21 | **Lapsed:** the office's active-journey limit is zero from the moment of the lapse, so no new journey can start. For the **10 days** that follow (the grace period), everything else keeps working: journeys in progress can still be conducted, and clients, profiles and documents can still be changed. No office data is deleted or hidden at any point. Journeys already in progress stay in progress and stay visible to their investors. Subscribing again restores the limit and full access at once. Which other advisor capabilities need a plan in effect is TBD in the PRD (Q-15). (RF-CON-13, D-47) |
 
 ## Active-journey limit
 
 | ID | Rule |
 |---|---|
-| BR-012-22 | An office's **in-progress count** is the number of journeys conducted by the office that have started and not yet ended, whichever member started them. A journey that ends for any reason frees its slot, including a lost bid (D-13). (RF-CON-13, RF-CON-18) |
+| BR-012-22 | An office's **in-progress count** is the number of journeys conducted by the office that have started and not yet ended, whichever member started them. A journey that ends for any reason frees its slot, including a lost bid (D-13) and a journey the conductor cancels (D-41). (RF-CON-13, RF-CON-18) |
 | BR-012-23 | A journey can start only if the office's in-progress count is below the limit of the plan in effect at that moment. The server checks this when the journey is created (SPEC-016), using the stored subscription state. Hiding the button in the interface is not the control. (RF-CON-13, RF-CON-16, RNF-12) |
 | BR-012-24 | The check and the journey creation are one atomic step. Concurrent start attempts, including attempts by different members of the same office, can never leave the office above its limit. (RF-CON-13, RNF-12) |
 | BR-012-25 | A refused start tells the member that the limit is reached, gives the current in-progress count and the limit, and names the two ways forward: end a journey or change the plan. (RF-CON-13) |
 | BR-012-26 | The office's plan page shows its in-progress count against its limit, for example "4 of 5 journeys in progress". (RF-CON-13) |
 | BR-012-27 | The **self-advised investor's** limit of 3 journeys in progress is fixed by D-07. It is not a plan attribute, it does not change with any subscription, and it is enforced by SPEC-016 as SPEC-011 defines (SPEC-011, BR-011-33). Whether self-advised mode costs anything is TBD in the PRD (Q-15). (D-07) |
+
+## Read-only office and refunds
+
+| ID | Rule |
+|---|---|
+| BR-012-28 | When an office has been `lapsed` for more than **10 days**, the office becomes **read-only** until it pays again. It cannot start journeys, change journeys, profiles, clients or documents. Its members can still read everything, manage members and manage the plan (SPEC-011, BR-011-38). Investors keep **read** access to their journeys. Nothing is deleted. The plan page shows the lapse date and the date the office becomes read-only. A new confirmed payment lifts the restriction at once. Investors keep read access to their journeys with that office. The server enforces it on every write, not only the interface (SPEC-002). (RF-CON-13, D-47, RF-CON-21, RF-INV-20) |
+| BR-012-29 | If the office cancels its **first** subscription within **7 days** of contracting it (counted from the provider's confirmation of the first payment), it gets a **full refund** of what it paid (right of withdrawal, CDC art. 49), and the subscription ends at once, so the office becomes `lapsed` and BR-012-21 applies. After those 7 days, cancelling takes effect at the end of the paid period (BR-012-19) and there are no partial refunds. Pending confirmation by the lawyer (Q-21). (RF-CON-14, D-48) |
 
 # Acceptance Criteria
 
@@ -84,8 +91,11 @@ The second tension is between the limit and journeys already under way. A journe
 - [ ] A start request crafted directly against the server for an office whose subscription is `lapsed` is refused, even though the interface would not have offered it.
 - [ ] Upgrade from a limit-2 to a limit-5 plan: as soon as the prorated payment is confirmed, a third journey can start.
 - [ ] Downgrade from limit 5 to limit 2 with 4 journeys in progress: until the period ends a fifth start is allowed. From the next period all 4 journeys continue, and starts are refused until the count drops to 1.
-- [ ] Cancel: the office can still start journeys (within its limit) until the end of the paid period. Afterwards its limit is 0, its in-progress journeys can still be conducted and are still visible to their investors, and no data has been removed.
+- [ ] Cancel: the office can still start journeys (within its limit) until the end of the paid period. Afterwards its limit is 0. During the following 10 days its in-progress journeys can still be conducted and its clients, profiles and documents edited. Investors still see their journeys, and no data has been removed.
 - [ ] Undoing a cancellation before the period ends keeps the subscription renewing, and the state returns to `active`.
+- [ ] Grace and read-only (D-47): 10 days after the lapse, a write to any journey, profile, client or document of the office is refused by the server, including one crafted directly against it. Reading is unaffected, members can still manage members and the plan, and the investors still see their journeys. Paying again lifts the restriction at once. Nothing was deleted.
+- [ ] Refund (D-48): cancelling the first subscription on day 6 refunds the full amount and the office becomes `lapsed`. Cancelling on day 8 keeps the plan in effect until the end of the paid period, with no refund. A second subscription after an earlier lapse is not eligible for the refund.
+- [ ] A journey the conductor cancels frees its slot like any other ended journey (D-41).
 - [ ] A failed renewal moves the subscription to `past_due`, emails every office member, and keeps the limit in effect. When the provider ends the subscription, it becomes `lapsed`.
 - [ ] Any member, not only the one who subscribed, can view the billing history, change the plan and cancel it. A removed member can do none of these (SPEC-011).
 - [ ] A plan withdrawn from the catalog no longer appears on the plans page, and an office already on it keeps its price and limit.
@@ -104,7 +114,8 @@ The second tension is between the limit and journeys already under way. A journe
 - Creating, ending and counting journeys as entities: SPEC-016, which calls the limit check defined here.
 - The general server-side permission framework: SPEC-002. This spec defines only the plan and limit facts that framework checks.
 - An admin screen for editing the plan catalog. The PRD lists no such requirement, and the catalog is operator configuration.
-- Refund policy and the consumer's right of withdrawal on online contracts. Not in the PRD, so this needs a legal decision before launch (see blockers).
+- Partial or pro-rated refunds, refunds after the first 7 days, and refunds of upgrades: excluded by D-48.
+- The lawyer's confirmation of the 7-day refund rule (Q-21). The spec applies it as decided.
 - Issuing tax invoices (*nota fiscal*) for subscriptions. Not in the PRD.
 - Free trials. Not in the PRD.
 
@@ -117,8 +128,8 @@ The second tension is between the limit and journeys already under way. A journe
 | DL-012-03 | **Only payment confirmed by the provider grants or changes a plan.** | Grant on return from checkout, then reconcile later | Anyone can open the success URL without paying. Granting there lets people start journeys they never paid for, and a later revocation would have to remove a journey already counted against the limit. |
 | DL-012-04 | **Upgrades are immediate, downgrades apply from the next period.** *(Spec-level.)* | Both immediate; both at period end | Delaying an upgrade blocks an office that just paid for more capacity. Making a downgrade immediate takes away capacity the office already paid for in the current period and forces a proration credit. This split matches what customers expect and what payment providers support natively. |
 | DL-012-05 | **A downgrade below the current in-progress count is allowed, and no journey is closed** (RF-CON-13). | Block the downgrade until the count fits; force-close the excess journeys | Force-closing would abandon real purchases in flight. Blocking the downgrade traps an office into paying for capacity it is winding down. RF-CON-13 already gives the rule: no new journeys until one ends or the plan changes. |
-| DL-012-06 | **Cancellation takes effect at the end of the paid period, and can be undone until then.** *(Spec-level.)* | Immediate cancellation, which is what the current code does | Immediate cancellation removes service the customer already paid for and gives no refund rule to fall back on. Cancelling at period end is the standard, least surprising behaviour. |
-| DL-012-07 | **A lapsed plan only sets the start limit to zero. Nothing is deleted or frozen.** *(Spec-level, conservative.)* | Freeze the office read-only; delete office data after a grace period | Freezing would strand investors mid-purchase because of their advisor's billing problem. Deleting would destroy documents that must be kept for 5 years (RNF-24). Q-15 may later make other features paid, but limiting the start limit is the only consequence the PRD supports today. |
+| DL-012-06 | **Cancellation takes effect at the end of the paid period and can be undone until then, except for the full refund of a first subscription cancelled within 7 days** (D-48). *(Period-end cancellation is spec-level.)* | Immediate cancellation, which is what the current code does; no refund at all | Immediate cancellation removes service the customer already paid for. The 7-day full refund follows the right of withdrawal for distance contracts (CDC art. 49). Without it the platform would breach a consumer right. |
+| DL-012-07 | **A lapsed plan sets the start limit to zero at once, keeps everything working for a 10-day grace period, then makes the office read-only until it pays. Nothing is deleted** (D-47). | Only set the start limit to zero and never restrict anything else (the earlier rule); freeze the office read-only at once; delete office data after a grace period | If lapsing only blocked new journeys, an office could keep conducting every purchase it already has and editing everything without ever paying again, so non-payment would have no cost. Freezing at once would strand investors mid-purchase over a billing hiccup. The 10-day grace period covers a failed-card fix. Read-only keeps investors' access and avoids deleting documents that must be kept for 5 years (RNF-24). |
 | DL-012-08 | **Any member can manage the office's plan** (RF-CON-12, D-09). | Only the member who subscribed can change or cancel | The PRD forbids role differences inside an office. A single "billing owner" would be exactly such a role, and the office would be unable to manage its plan if that person were removed. |
 | DL-012-09 | **The in-progress count is per office, across all members** (RF-CON-18). | A per-member count | The limit is the office's. Counting per member would multiply the capacity paid for by the number of members. |
-
+| DL-012-10 | **The 7-day refund window starts at the provider's confirmation of the first payment, and the refunded subscription ends immediately.** *(Spec-level.)* | Start at checkout; let the service continue after a full refund | A checkout can be abandoned or confirmed later, and BR-012-09 grants nothing before confirmation. Continuing to serve an office that was refunded in full would give the service away. |

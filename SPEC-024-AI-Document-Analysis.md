@@ -4,14 +4,14 @@
 |---|---|
 | **Status** | Draft |
 | **Issue** | [#24](https://github.com/rafaelfqueiroz/farol-de-leiloes/issues/24) |
-| **PRD source** | [Análise pré-arremate](RF-Análise-Pré-Arremate) (RF-ANA-03–05, RF-ANA-06), [RNF](Requisitos-Não-Funcionais) (RNF-20, RNF-23, RNF-25), [Decisões](Questões-em-Aberto-e-Decisões) (D-20, D-24) |
+| **PRD source** | [Análise pré-arremate](RF-Análise-Pré-Arremate) (RF-ANA-03–05, RF-ANA-06), [RNF](Requisitos-Não-Funcionais) (RNF-20, RNF-23, RNF-25), [Decisões](Questões-em-Aberto-e-Decisões) (D-20, D-24, D-54) |
 | **Depends on** | [SPEC-004](SPEC-004-Caixa-Daily-Import), [SPEC-015](SPEC-015-Manual-Legal-Analysis) |
 | **Required by** | — |
 | **Milestone** | M8 |
 
 # Description
 
-The AI reads a property's *edital* (the sale notice that sets conditions, deadlines and who pays what) and *matrícula* (the property's registry record, with owners, liens and restrictions) and points out risks before a bid: occupation, debts and who pays them, liens and restrictions, lawsuits affecting the property, and area or address divergences (RF-ANA-03). Any account holder can run it; an advisor can review, correct and complete it and register it as their own analysis (RF-ANA-04, SPEC-015).
+The AI reads a property's *edital* (the sale notice that sets conditions, deadlines and who pays what) and *matrícula* (the property's registry record, with owners, liens and restrictions) and points out risks before a bid: occupation, debts and who pays them, liens and restrictions, lawsuits affecting the property, and area or address divergences (RF-ANA-03). Any account holder can run and read it (visitors only see that one exists, D-54); an advisor can review, correct and complete it and register it as their own analysis (RF-ANA-04, SPEC-015).
 
 Two constraints shaped everything. First, **the AI points out risks; it does not give legal advice** (RNF-25, D-24). Users treating an AI output as a guarantee is a named product risk (RI-03). So the AI produces no favourable/unfavourable conclusion, every risk must cite the exact passage it came from, a risk the AI cannot anchor in the document is not shown, and a document the AI could not read is never presented as "no risks found".
 
@@ -51,6 +51,7 @@ Second, **privacy of third parties.** Matrículas and editais name owners and oc
 | BR-024-16 | An in-progress review and the registered analysis are visible only to the office (or self-advised investor) that made them, and to the investor of a journey under SPEC-015/SPEC-021. They never change the shared AI analysis and are never visible to another office (RF-ANA-04, RNF-16). |
 | BR-024-17 | A registered analysis that started from an AI analysis keeps the marker "prepared with AI support, reviewed by the advisor" and keeps the not-legal-advice notice of BR-024-09 wherever it is shown, including to the investor (RF-ANA-05, RNF-25). |
 | BR-024-18 | The terms of use describe the role of the AI (points out risks), the advisor (responsible for the registered analysis) and the platform (RNF-25). |
+| BR-024-19 | Reading an AI analysis requires an account. A visitor who is not signed in sees on the property page that an AI analysis exists for the property, with an invitation to create an account or sign in, and nothing of its content — no risks, categories, excerpts, counts or dates — and cannot request a new analysis. The server returns no analysis content to an unauthenticated request (D-54, RF-ANA-03). |
 
 # Acceptance Criteria
 
@@ -68,6 +69,7 @@ Second, **privacy of third parties.** Matrículas and editais name owners and oc
 - [ ] An advisor edits one AI risk, deletes another, adds a third, chooses "favourable with reservations" and registers: the registered analysis appears in SPEC-015 for that office with the AI-support marker and the notice; the shared AI analysis is unchanged.
 - [ ] Another office opening the same property sees the shared AI analysis but not the first office's review or registered analysis.
 - [ ] A searcher can view the AI analysis but has no option to register it.
+- [ ] A visitor who is not signed in sees on the property page that an AI analysis exists, with a prompt to sign in or sign up, and no content; the analysis endpoint answers an unauthenticated request with an authentication error and no analysis data (D-54).
 - [ ] A failed production shows a failure message and no empty risk list.
 
 # Out of Scope
@@ -92,4 +94,4 @@ Second, **privacy of third parties.** Matrículas and editais name owners and oc
 | DL-024-05 | **One shared AI analysis per property and document version.** | Run the AI per request or per user | The output depends only on the documents, so per-user runs cost more and can give two users different risk lists for the same property, which undermines trust. Sharing is safe because the analysis holds no requester data; advisor reviews stay private (BR-024-16). |
 | DL-024-06 | **CPFs inside excerpts are masked and the output has no person fields.** | Show excerpts verbatim | The excerpt's purpose is to locate the risk, not to identify the person; a verbatim CPF stored in a structured analysis is a step toward the record RNF-20 forbids. Names are left inside excerpts because removing them can make a lien unintelligible; this is part of what RNF-23's legal validation must confirm. |
 | DL-024-07 | **A registered analysis that started from AI keeps the AI marker and the notice.** | Drop the marker once the advisor registers it | RF-ANA-05 requires the notice on every analysis "made by the AI"; after review, parts may still be unedited AI text. Keeping the marker is the conservative reading; it can be relaxed if the lawyer confirms the advisor's registration transfers responsibility. |
-| DL-024-08 | **Any account holder can run the analysis; it is not public to visitors.** | Public like search; advisors only | The PRD's access summary gives AI analysis to every persona (searcher included) but RF-BUS-12 lists only search and property pages as public. Requiring an account also keeps per-plan limits possible once Q-15 is answered. |
+| DL-024-08 | **Reading the analysis requires an account; visitors see only that one exists** (D-54). | Public like search; advisors only; hide its existence from visitors | The PRD's access summary gives AI analysis to every persona (searcher included) but RF-BUS-12 lists only search and property pages as public. A public analysis would expose third-party data from matrículas (RNF-20, Q-21) to anonymous scraping, with no account to attach the not-legal-advice acceptance to (RNF-25). Advisors-only contradicts the searcher's access. Showing that an analysis exists gives visitors a reason to sign up, and an account also keeps per-plan limits possible once Q-15 is answered. |

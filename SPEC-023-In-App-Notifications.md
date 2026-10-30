@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Draft |
 | **Issue** | [#23](https://github.com/rafaelfqueiroz/farol-de-leiloes/issues/23) |
-| **PRD source** | [Notificações](RF-Notificações) (RF-NOT-04, channels table, events table), [RNF](Requisitos-Não-Funcionais) (RNF-11, RNF-29) |
+| **PRD source** | [Notificações](RF-Notificações) (RF-NOT-04, channels table, events table), [RNF](Requisitos-Não-Funcionais) (RNF-11, RNF-29), [Decisões](Questões-em-Aberto-e-Decisões) (D-41, D-55) |
 | **Depends on** | [SPEC-008](SPEC-008-Email-Notifications-Digest), [SPEC-016](SPEC-016-Acquisition-Journey) |
 | **Required by** | — |
 | **Milestone** | M7 |
@@ -30,11 +30,12 @@ The second constraint is that the inbox outlives the access it was created under
 | BR-023-07 | Read state is per user. When an office-addressed event reaches several members of the office (SPEC-008), each member has their own entry and reading it does not mark it read for the others (RF-NOT-04, D-27). |
 | BR-023-08 | An entry becomes read when the user opens it. The user can also mark all entries as read. Entries are never marked read merely because the list was displayed (RF-NOT-04). |
 | BR-023-09 | Every authenticated page shows the unread count, computed from the current inbox each time the page is loaded; the count only includes entries the user can still access (BR-023-10) (RF-NOT-04). |
-| BR-023-10 | Access is checked when the inbox is read. An entry whose target belongs to data the user can no longer access — a removed office member's entries about the office's clients, profiles and journeys; an investor's entries about an in-progress journey of an office whose relationship ended — is not listed and not counted. Entries about closed journeys the investor keeps under SPEC-021 remain (RNF-29, RNF-16, D-28). |
+| BR-023-10 | Access is checked when the inbox is read. An entry whose target belongs to data the user can no longer access — a removed office member's entries about the office's clients, profiles and journeys; an investor's entries about an in-progress journey of an office whose relationship ended — is not listed and not counted. Entries about closed journeys the investor keeps under SPEC-021 remain, cancelled journeys included (RNF-29, RNF-16, D-28, D-41). |
 | BR-023-11 | The inbox lists entries newest first, paginated, and shows only the requesting user's entries. No user or office member can read another user's inbox; administrator access happens only under the logged support-access rules of SPEC-002 (RF-NOT-04, RNF-19). |
 | BR-023-12 | Dispatch retries for the same occurrence never create a second entry: the occurrence identifier is unique per user (RF-NOT-04). |
-| BR-023-13 | The F2 journey events of the PRD events table — phase advance with the new phase's explanation and expected duration when there is one, phase overdue (only when there is an average duration), new document or photo, journey closed with final statement — each appear in the inbox of their recipients as defined in SPEC-008 (RF-NOT-04, events table). |
+| BR-023-13 | The F2 journey events of the PRD events table — phase advance with the new phase's explanation and expected duration when there is one, phase overdue (only when there is an average duration), new document or photo, journey closed (with the final statement, the cost statement or the cancellation described in BR-023-15) — each appear in the inbox of their recipients as defined in SPEC-008 (RF-NOT-04, events table). |
 | BR-023-14 | There is one phase-advance entry per phase-advance event (SPEC-016, BR-016-29). Its text is the text of the JourneyMessage created for each phase that event started (SPEC-021, BR-021-15): one message when one phase started, both messages in the same entry when two phases started together (RF-NOT-04, RF-INV-04). |
+| BR-023-15 | The journey-closed event produces one entry per recipient whatever the outcome. For a cancelled journey the entry says the journey was cancelled by the conductor, carries the reason the conductor wrote, links to the journey and mentions no statement; for a journey "encerrada sem venda" it refers to the cost statement without profit; for a lost bid it states that outcome (SPEC-016, BR-016-52; SPEC-018, BR-018-25, BR-018-29; D-41). |
 
 # Acceptance Criteria
 
@@ -51,12 +52,14 @@ The second constraint is that the inbox outlives the access it was created under
 - [ ] After a relationship ends, the investor's entries about that office's in-progress journey disappear, while entries about its closed journeys remain.
 - [ ] An entry created at 23:30 Brasília time on 31/12 shows 31/12, not 01/01.
 - [ ] A phase-overdue entry is never created for a phase whose conductor has no average duration.
+- [ ] Cancelling a journey creates one inbox entry for the investor saying the journey was cancelled, with the reason, linked to the journey, and no entry about a final statement.
+- [ ] After the relationship ends, the investor still finds the entry about a journey that was cancelled before the end, and no entry about one cancelled after it.
 - [ ] The unread count is announced by screen readers on every authenticated page (SPEC-003).
 
 # Out of Scope
 
 - Which events exist, their recipients, preference management, digest timing and email delivery — SPEC-008.
-- WhatsApp delivery — SPEC-025.
+- WhatsApp delivery, its consent and its enablement — SPEC-025 (D-55). The inbox does not depend on whether WhatsApp is enabled for a user.
 - Real-time push (live update of the count without a page load), browser push and mobile push — not in the PRD; the count refreshes on page load.
 - Deleting or archiving inbox entries, and an inbox retention period — not in the PRD. Removal of entries when an account is deleted follows SPEC-010.
 - Messages written by users to each other — not in the PRD.

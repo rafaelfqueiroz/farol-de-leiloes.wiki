@@ -4,9 +4,9 @@
 |---|---|
 | **Status** | Draft |
 | **Issue** | [#10](https://github.com/rafaelfqueiroz/farol-de-leiloes/issues/10) |
-| **PRD source** | [Requisitos não funcionais](Requisitos-Não-Funcionais) (RNF-21–24), [Questões em aberto e decisões](Questões-em-Aberto-e-Decisões) (D-38, Q-21) |
+| **PRD source** | [Requisitos não funcionais](Requisitos-Não-Funcionais) (RNF-21–24, RNF-30), [Questões em aberto e decisões](Questões-em-Aberto-e-Decisões) (D-38, D-41, D-53, D-55, Q-21) |
 | **Depends on** | [SPEC-001](SPEC-001-Accounts-Authentication), [SPEC-002](SPEC-002-Access-Control-Isolation) |
-| **Required by** | [SPEC-017](SPEC-017-Journey-Documents-Photos) |
+| **Required by** | [SPEC-017](SPEC-017-Journey-Documents-Photos), [SPEC-025](SPEC-025-WhatsApp-Notifications) |
 | **Milestone** | M2: terms and privacy policy acceptance, data subject rights, deletion of closed accounts' data, and the legal-validation gate. The retention of journey documents (RNF-24, BR-010-18 to BR-010-21) applies to journey documents and photos, which arrive in M5 (SPEC-017). Acceptance at sign-up must be in place before the F1 launch. |
 
 # Description
@@ -25,7 +25,7 @@ The PRD itself marks the retention periods and the treatment of third-party data
 |---|---|
 | BR-010-01 | Creating an account by any method (email and password, Google, or accepting an advisor's invitation) requires accepting the current terms of use and privacy policy. Declining leaves no account and no stored personal data (RNF-21). |
 | BR-010-02 | The privacy policy lists each purpose the platform uses personal data for, and the categories of data used for each. It can be reached without an account from every page and from the sign-up screen (RNF-21). |
-| BR-010-03 | Each acceptance is recorded with the account, the document versions accepted, the time and the way it happened (email sign-up, Google sign-up, invitation, re-acceptance) (RNF-21). |
+| BR-010-03 | Each acceptance is recorded with the account, the document versions accepted, the time and the way it happened (email sign-up, Google sign-up, invitation, re-acceptance). The WhatsApp consent (BR-010-27) is recorded the same way, separately from the terms (RNF-21, D-55). |
 | BR-010-04 | Every published version of the terms and the policy stays available with its effective date. The account holder can see which versions they accepted and when (RNF-21). |
 | BR-010-05 | When a new version is published, each account must accept it before using account features again. Account notifications keep being sent. The rights in BR-010-08 to BR-010-13 stay available without accepting the new version (RNF-21). |
 | BR-010-06 | The platform collects from an account holder only data fields that serve a purpose stated in the privacy policy. A field with no stated purpose is not collected (RNF-21). |
@@ -43,15 +43,15 @@ The PRD itself marks the retention periods and the treatment of third-party data
 | BR-010-13 | **Deletion.** The account holder can ask, in the product, for their account to be deleted, after proving their identity again (current password, or a new Google sign-in) (RNF-22). |
 | BR-010-14 | Once confirmed, the account is closed at once and for good. Sign-in is refused by every method (SPEC-001, BR-001-16), every session ends, and no notification is sent again (RNF-22, RNF-24). |
 | BR-010-15 | Within **30 days** of closure, the closed account's personal data is deleted or irreversibly anonymized, except what BR-010-18 to BR-010-23 require keeping. After that the email address can be used to create a new account (RNF-24, D-38). |
-| BR-010-16 | Deleting an office member's account never deletes data the office owns. Journey history keeps the member's name as written in each entry (SPEC-002, BR-002-19), as part of the journey record (RNF-24). |
-| BR-010-17 | When an investor's account is deleted, their links with every office end. Client records and investor profiles an office holds about them with no journey are deleted within 30 days. Journeys, with the buyer identification they need, stay with their owner under BR-010-18 to BR-010-20. The office receives nothing from the closed account afterwards (RNF-22, RNF-24). |
+| BR-010-16 | Deleting an office member's account never deletes data the office owns. In journey history and office records, the member's name is replaced by "usuário removido" under a stable per-person pseudonym (BR-010-28, SPEC-002, BR-002-19). The entries themselves stay as part of the journey record (RNF-15, RNF-24, D-53). |
+| BR-010-17 | When an investor's account is deleted, their links with every office end. Client records and investor profiles an office holds about them with no journey are deleted within 30 days. Journeys stay with their owner under BR-010-18 to BR-010-20, but the investor's name in the journey history and in office records is replaced by "usuário removido" under a stable per-person pseudonym (BR-010-28). The office receives nothing from the closed account afterwards (RNF-15, RNF-22, RNF-24, D-53). |
 
 ## Retention
 
 | ID | Rule |
 |---|---|
 | BR-010-18 | Documents and photos of a closed journey are kept for **5 years** after the journey's closing date and then deleted for good (RNF-24, D-38). |
-| BR-010-19 | The 5 years run from the journey's closing date in the Brasília calendar (SPEC-003, BR-003-26). The documents are kept through the 5th anniversary of that date (28 February when the journey closed on 29 February) and are deleted from the following day. The rule is the same for every closed journey, including those closed because the bid did not win. Documents of in-progress journeys are not on any retention clock (RNF-24). |
+| BR-010-19 | The 5 years run from the journey's closing date in the Brasília calendar (SPEC-003, BR-003-26). The documents are kept through the 5th anniversary of that date (28 February when the journey closed on 29 February) and are deleted from the following day. The rule is the same for every closed journey, including those closed because the bid did not win and those the conductor cancelled (D-41). Documents of in-progress journeys are not on any retention clock (RNF-24). |
 | BR-010-20 | Account deletion never shortens this retention. While the period lasts, documents stay available only to those who still have access under SPEC-002 (RNF-24). |
 | BR-010-21 | Documents whose period has ended are deleted automatically every day. Each deletion is logged with the journey, the number of files and the date, never with document content (RNF-24). |
 | BR-010-22 | Billing records for subscriptions are kept for as long as tax law requires. The period is set with the lawyer and accountant (Q-21). Until it is set, they are not deleted (RNF-24). |
@@ -64,6 +64,18 @@ The PRD itself marks the retention periods and the treatment of third-party data
 |---|---|
 | BR-010-25 | Features that handle third parties' data for legal analysis (SPEC-015, SPEC-024) stay disabled in production until a lawyer's validation of that processing is recorded. The F1 launch is blocked on it (RNF-23). |
 | BR-010-26 | The recorded validation also covers the retention periods (RNF-24) and the text of the privacy policy and terms. Each validation is recorded with date, validator and the document versions reviewed (RNF-23, Q-21). |
+
+## WhatsApp consent
+
+| ID | Rule |
+|---|---|
+| BR-010-27 | Consent to receive WhatsApp messages is requested **with the terms at sign-up**, as its own optional choice, separate from the acceptance of the terms and not ticked by default. Declining does not prevent creating the account. It is asked **once** of each account that existed before the WhatsApp channel shipped. The choice and the text version it refers to are recorded. The account holder can withdraw the consent at any time, as they can any consent, and from the moment of withdrawal no WhatsApp message is sent to them. Having consented does not by itself turn any message on: the per-event channel choice (SPEC-008) and a verified phone number (SPEC-025) are still required. (RNF-21, D-55) |
+
+## Anonymization of deleted and removed people
+
+| ID | Rule |
+|---|---|
+| BR-010-28 | When an investor deletes their account, or a member is removed from or leaves an office, their name is replaced in journey history and office records by the neutral label "usuário removido". Inside each journey the person keeps a **stable pseudonym**, so actions by the same person remain distinguishable from those of others. The pseudonym cannot be traced back to the person once the account's personal data is deleted (BR-010-15). Documents and statements kept under BR-010-18 are retained as filed, and are not edited. Pending lawyer confirmation (Q-21). (RNF-15, RNF-22, D-53, RNF-30) |
 
 # Acceptance Criteria
 
@@ -81,10 +93,13 @@ The PRD itself marks the retention periods and the treatment of third-party data
 - [ ] Asking for deletion without re-entering the password, or without a new Google sign-in, is refused.
 - [ ] After deletion is confirmed, the account cannot sign in, and a session open on another device is refused.
 - [ ] Thirty days after closure, a database search for the account's name, email and phone finds nothing outside retained journey records and billing records. A new account can then be created with the same email.
-- [ ] Investor X deletes their account while having one in-progress journey and one journey closed two years earlier with office A. Office A still has both journeys and the closed journey's documents. X's profile in office C, with no journey, is gone within 30 days.
-- [ ] A member of office A deletes their account. The journey history still shows their name on their entries, and no office data is lost.
+- [ ] Investor X deletes their account while having one in-progress journey and one journey closed two years earlier with office A. Office A still has both journeys and the closed journey's documents. X's name in both journeys' history and in office A's records now reads "usuário removido", with one stable pseudonym for X. X's profile in office C, with no journey, is gone within 30 days.
+- [ ] A member of office A deletes their account, or is removed from the office. The journey history shows "usuário removido" with a stable pseudonym on their entries, in place of the name, and no office data is lost. Another member's entries keep a different pseudonym or name.
 - [ ] Documents of a journey closed on 15/03/2027 are present on 15/03/2032 and gone on 16/03/2032. Documents of a journey closed on 29/02/2028 are present on 28/02/2033 and deleted on 01/03/2033.
-- [ ] A journey closed with the result "lance não vencedor" (bid not won) follows the same 5-year rule.
+- [ ] A journey closed with the result "lance não vencedor" (bid not won) follows the same 5-year rule. So does a journey cancelled by the conductor, counted from the cancellation date (D-41).
+- [ ] Sign-up shows a WhatsApp consent request next to the terms, separate from them and not ticked. Declining it still creates the account. Accepting records the consent with the text version and time.
+- [ ] An account created before the WhatsApp channel shipped is asked once for the WhatsApp consent, on its next sign-in. Answering either way, or dismissing it, is recorded and it is not asked again. Without consent no WhatsApp message is sent to that account.
+- [ ] The account's privacy page lets the holder withdraw the WhatsApp consent at any time, and from then on no WhatsApp message is sent. The withdrawal is recorded with its time.
 - [ ] Retention deletions appear in a log with journey, file count and date, and no document content.
 - [ ] Changing the document retention setting from 5 to 6 years moves the deletion dates with no code change.
 - [ ] In a production-like environment with no recorded validation, legal-analysis features are unavailable, and the launch checklist shows them as blocked.
@@ -98,6 +113,7 @@ The PRD itself marks the retention periods and the treatment of third-party data
 - Writing the legal text of the terms and policy, appointing a data protection officer (*encarregado*), and reporting incidents to the authority (ANPD). These are organizational and legal tasks.
 - Cookie consent. The product uses no non-essential cookies; adding any requires revisiting this spec.
 - The retention period for billing records and logs, which is TBD with the lawyer (Q-21).
+- Delivering WhatsApp messages, the verified-phone requirement and the per-event channel choice: SPEC-025 and SPEC-008. This spec only collects and records the consent.
 
 # Decision Logs
 
@@ -107,8 +123,8 @@ The PRD itself marks the retention periods and the treatment of third-party data
 | DL-010-02 | **The account closes immediately and irreversibly; personal data is deleted within 30 days.** | Delete everything at once. A 30-day window in which the user can undo. | Deleting at once leaves no time to separate retained records from the rest safely, and backups need a rotation window. An undo window keeps a closed account's data alive on purpose, and the PRD does not ask for it. The conservative reading is closed now, deleted soon. |
 | DL-010-03 | **A new terms version must be accepted before using account features, but never before exercising data rights.** | Notify only. Block everything until acceptance. | Notifying only leaves no record that the user accepted the version in force. Blocking everything would make the right to export or delete depend on accepting new terms, which LGPD does not allow. |
 | DL-010-04 | **An export covers the account's own data and the journeys it sees, never office data.** | A member's export includes their office's data. | A member's export of office data would let a member about to be removed take the whole client base, which defeats RNF-29 and RNF-16. The office's clients are not the member's personal data. |
-| DL-010-05 | **The retention clock starts at closing and treats every closed journey the same.** | No retention for journeys closed with a losing bid. | The PRD speaks of "documentos de jornadas encerradas" (documents of closed journeys) without distinction. A losing bid can still involve payments and deposits worth proving. One rule is simpler to explain and to verify. |
+| DL-010-05 | **The retention clock starts at closing and treats every closed journey the same, including those lost and those cancelled** (D-41). | No retention for journeys closed with a losing bid or cancelled. | The PRD speaks of "documentos de jornadas encerradas" (documents of closed journeys) without distinction. A losing bid can still involve payments and deposits worth proving. One rule is simpler to explain and to verify. |
 | DL-010-06 | **Exports are automatic and delivered within the LGPD deadline (15 days, art. 19, II).** | Produced on the spot. Produced manually by support. | Producing an export on the spot can be heavy for an investor with many journey files. Manual exports do not scale and put the team in contact with personal data for no reason. Automatic production with the legal deadline as the ceiling covers both. |
 | DL-010-07 | **Legal-analysis features stay disabled in production until the lawyer's validation is recorded.** | Launch, and validate afterwards. | RNF-23 says the validation must happen before the F1 launch and has not been done. Risk RI-04 is sanctions and loss of trust. A recorded gate makes "not yet validated" visible and blocking instead of a forgotten note. |
-| DL-010-08 | **Office records of a deleted investor: profiles with no journey are deleted; journeys are kept for the retention period.** | Delete every office record about the investor. Keep everything with no limit. | Deleting journeys would wipe the office's record of a purchase it is still conducting, or has closed and must be able to prove. Keeping everything with no limit ignores the 30-day rule for data with no legal reason to stay. A profile without a journey has no such reason. This needs the lawyer's confirmation (Q-21). |
-| DL-010-09 | **Journey history keeps a deleted member's name.** | Replace the name with a pseudonym after deletion. | The history is evidence of who did what in a purchase (RNF-15) and is kept with the journey record. A pseudonym would make the evidence useless when it is needed. Its retention follows the journey's. This needs the lawyer's confirmation (Q-21). |
+| DL-010-08 | **Office records of a deleted investor: profiles with no journey are deleted; journeys are kept for the retention period, with the investor's name replaced by "usuário removido" and a stable pseudonym** (D-53). | Delete every office record about the investor. Keep everything with no limit. Keep the journeys with the investor's name (the earlier rule). | Deleting journeys would wipe the office's record of a purchase it is still conducting, or has closed and must be able to prove. Keeping everything with no limit ignores the 30-day rule for data with no legal reason to stay. A profile without a journey has no such reason. Keeping the name keeps identifying a person who asked to be erased, when the office needs the record of what happened but not who the person is by name. This needs the lawyer's confirmation (Q-21). |
+| DL-010-09 | **Journey history and office records replace a deleted or removed person's name with "usuário removido" and a stable per-person pseudonym inside the journey** (D-53, replaces keeping the name). | Keep the name as written (the earlier rule); remove authorship entirely | The history must still show that the same person did several things, which is what the evidence for a purchase needs (RNF-15), and a stable pseudonym does that without the name. Keeping the name keeps identifying a person who asked to be deleted, or who left the office. Removing authorship would make the history useless as evidence. Its retention follows the journey's. This needs the lawyer's confirmation (Q-21). |

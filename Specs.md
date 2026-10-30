@@ -36,7 +36,7 @@ Specs describe the **target behavior** the PRD asks for, whatever the current co
 | 022 | [Investor Holdings (*carteira*)](SPEC-022-Investor-Holdings) | M7 | 018, 021 | [#22](https://github.com/rafaelfqueiroz/farol-de-leiloes/issues/22) |
 | 023 | [In-App Notifications](SPEC-023-In-App-Notifications) | M7 | 008, 016 | [#23](https://github.com/rafaelfqueiroz/farol-de-leiloes/issues/23) |
 | 024 | [AI Document Analysis](SPEC-024-AI-Document-Analysis) | M8 | 004, 015 | [#24](https://github.com/rafaelfqueiroz/farol-de-leiloes/issues/24) |
-| 025 | [WhatsApp Notifications](SPEC-025-WhatsApp-Notifications) | M8 | 008 | [#25](https://github.com/rafaelfqueiroz/farol-de-leiloes/issues/25) |
+| 025 | [WhatsApp Notifications](SPEC-025-WhatsApp-Notifications) | M8 | 008, 010 | [#25](https://github.com/rafaelfqueiroz/farol-de-leiloes/issues/25) |
 | 026 | [Discount Coupons](SPEC-026-Discount-Coupons) | M8 | 012 | [#26](https://github.com/rafaelfqueiroz/farol-de-leiloes/issues/26) |
 | 027 | [Advisor Portfolio](SPEC-027-Advisor-Portfolio) | M8 | 016, 018, 019 | [#27](https://github.com/rafaelfqueiroz/farol-de-leiloes/issues/27) |
 
@@ -82,7 +82,7 @@ M7   021 Investor portal (needs 015–019) ── 022 Holdings (needs 018, 021)
      023 In-app notifications (needs 008, 016)
 
 M8   024 AI document analysis (needs 004 document versions, 015)
-     025 WhatsApp (needs 008)       026 Coupons (needs 012)
+     025 WhatsApp (needs 008, 010)     026 Coupons (needs 012)
      027 Advisor portfolio (needs 016, 018, 019)
 
      003 Platform qualities ── checked again at the end of every milestone
@@ -93,7 +93,7 @@ M8   024 AI document analysis (needs 004 document versions, 015)
 These are asserted in more than one spec because they are the checks most likely to catch a real defect:
 
 1. **Holdings are a sum, never a second calculation.** The investor's holdings totals equal the sum of the per-journey figures shown in the journey panels, which are the figures SPEC-018 computes — SPEC-018, SPEC-021, SPEC-022. The advisor sees the same panel as the investor, not a separate report (SPEC-021, DL-021-01).
-2. **One definition of "closed journey".** A journey closed with the outcome *completed*; journeys closed by a lost bid are excluded everywhere. SPEC-019 (BR-019-03) owns it, and SPEC-022 and SPEC-027 use it by reference for the average realized return and the portfolio's closed-journey count.
+2. **One definition of "closed journey".** A journey closed with the outcome *completed* (including closed without sale, which has no realized return); journeys closed by a lost bid and cancelled journeys (D-41, D-52) are excluded everywhere. SPEC-019 (BR-019-03) owns it, and SPEC-022 and SPEC-027 use it by reference for the average realized return and the portfolio's closed-journey count.
 3. **One position and one deadline status per journey.** "Phase X of Y" is defined only in SPEC-016 (BR-016-22). On-time / late status and averages come from one computation (SPEC-019, BR-019-17). The dashboard, the investor portal, the holdings table and the portfolio show those values and never derive their own — SPEC-016, SPEC-019, SPEC-020, SPEC-021, SPEC-022, SPEC-027.
 4. **Records owned by another office answer as nonexistent.** A request for a record the account may not access gets the same response as one for a record that does not exist (SPEC-002, BR-002-12). SPEC-017, SPEC-021 and SPEC-009 repeat it in acceptance criteria; every owner-scoped spec (SPEC-013, SPEC-015, SPEC-016, SPEC-020) relies on it for isolation between offices that serve the same investor.
 5. **Change detection happens once, in the import.** The import records the change entries; the daily digest (SPEC-008, BR-008-18) and the Radar (SPEC-013, BR-013-22) read them and keep no comparison of their own — SPEC-004 (BR-004-26, DL-004-08), SPEC-008, SPEC-013.
@@ -114,7 +114,7 @@ These are asserted in more than one spec because they are the checks most likely
 - **SPEC-010's retention rules before SPEC-017 stores files.** Journey documents are purged under SPEC-010's period, so the setting and the daily job exist before the first file does.
 - **RNF-23 legal validation is a launch gate.** The features that handle third parties' data for legal analysis (SPEC-015, SPEC-024) stay disabled in production until the lawyer's validation is recorded; the F1 launch is blocked on it (SPEC-010, BR-010-25 and BR-010-26).
 - **SPEC-027's minimum-journeys setting has no default.** Until Q-25 is answered and the setting is set, no office shows an average return (SPEC-027, BR-027-07).
-- **SPEC-025's platform switch ships off.** No WhatsApp message goes out until it is turned on (SPEC-025, BR-025-01).
+- **SPEC-025 has no platform switch (D-55).** The channel is on as soon as it ships; a message goes out only to a user who consented (collected with the terms, or asked once of earlier accounts) and has a verified phone number (SPEC-025).
 
 ## Open questions and PRD gaps
 
@@ -129,37 +129,36 @@ These are asserted in more than one spec because they are the checks most likely
 | Q-18 | Caixa *normativo* for financing (RF-ANA-08) | SPEC-004, SPEC-013, SPEC-014, SPEC-015, SPEC-024 |
 | Q-21 | Lawyer's validation of third-party data handling and retention periods (RNF-23, RNF-24) | SPEC-010, SPEC-015, SPEC-017, SPEC-024 |
 | Q-22 | How a searcher hires an advisor from the portfolio (RF-POR-06) | SPEC-011, SPEC-027 |
-| Q-23 | Whether appearing in the portfolio is optional | SPEC-027 |
 | Q-24 | Rating rules: scale, moderation, right of reply | SPEC-027 |
 | Q-25 | Minimum closed investment journeys to show an advisor's average return | SPEC-027 |
 
-### Gaps found while writing the specs
+### Gaps resolved
 
-Each row is a case the PRD does not settle. The spec picked the most conservative answer and logged it, so the product owner can confirm or change it.
+The product owner settled every gap the specs found (PRD decisions D-41 to D-58, 30/10/2026). All affected specs and their issues are aligned with these decisions. D-48 and D-53 still need the lawyer's confirmation (Q-21).
 
-| Gap | Spec and decision |
-|---|---|
-| No way to cancel or abandon a journey except by recording a lost bid | SPEC-016, DL-016-12 |
-| RF-CAL-11 read literally (first actual replaces the forecast) contradicts the example in RF-INV-09; resolved with a settlement point per cost category | SPEC-018, DL-018-01 |
-| Skipping Vender on an investment journey is allowed by D-12, but no profit can then be realized | SPEC-018, DL-018-07 |
-| Key-delivery date when Desocupar is skipped (RF-JOR-20 needs it, its source does not exist) | SPEC-018, DL-018-08 |
-| An existing account is linked as an investor without accepting; the investor cannot end a link from their side (the PRD gives that power only to the advisor) | SPEC-011, DL-011-05 and Out of Scope |
-| Leaving self-advised mode is undefined | SPEC-011, Out of Scope |
-| What a lapsed plan does beyond zeroing the journey-start limit (Q-15) | SPEC-012, DL-012-07 |
-| Refund policy and the consumer's right of withdrawal on online contracts | SPEC-012, Out of Scope (see also DL-012-06) |
-| Caixa may not publish a list on weekends or holidays; a day with no new list is treated as a failure | SPEC-004, DL-004-12 |
-| The current collection code works around bot protection, which RNF-04 (respect the site's terms) rules out; the spec stops collecting instead | SPEC-004, DL-004-11 |
-| Unknown occupancy is kept in the Radar but excluded from search when the occupancy filter is used | SPEC-013, DL-013-06 against SPEC-005, DL-005-03 |
-| Journeys with a lost bid: whether they count as "closed" for averages and the portfolio | SPEC-019, DL-019-02 (used by SPEC-022, SPEC-027) |
-| Office records about a deleted investor and journey history naming a deleted member | SPEC-010, DL-010-08 and DL-010-09 (pending Q-21) |
-| AI analysis requires an account, although search is public | SPEC-024, DL-024-08 |
-| WhatsApp: who flips the platform switch, and that each user must still opt in with a verified number | SPEC-025, DL-025-01 and DL-025-02 |
-| Coupons: duration of the discount and reuse by the same subscriber | SPEC-026, DL-026-01 and DL-026-02 |
-| Every office has a portfolio page now; opt-out waits for Q-23 | SPEC-027, DL-027-06 |
+| Gap | Decision | Specs affected |
+|---|---|---|
+| Cancelling or abandoning a journey | D-41: cancel with a required reason; frees the slot; excluded from averages, holdings and portfolio | SPEC-016, SPEC-019, SPEC-022, SPEC-027 |
+| Actual vs forecast costs (RF-CAL-11, formula 25) | D-42: category stays open until marked settled; max(actual, forecast) while open | SPEC-018, SPEC-014, SPEC-021 |
+| Skipping Vender on an investment journey | D-43: closes as "encerrada sem venda", no realized profit | SPEC-018, SPEC-022, SPEC-027 |
+| Key-delivery date when Desocupar is skipped | D-44: the conductor enters it when closing | SPEC-018 |
+| Linking an investor; who can end the link | D-45: invitation plus acceptance; either side can end the link | SPEC-011, SPEC-016, SPEC-021 |
+| Leaving self-advised mode | D-46: only with no journey in progress | SPEC-011 |
+| Lapsed plan | D-47: 10-day grace, then read-only; nothing deleted | SPEC-012, SPEC-011 |
+| Refunds | D-48: full refund within 7 days of the first subscription (lawyer to confirm) | SPEC-012 |
+| No Caixa list on weekends and holidays | D-49: no update, not a failure; on business days it is a failure | SPEC-004, SPEC-008 |
+| Bot protection on the Caixa site | D-50: no bypass; stop and retry later | SPEC-004 |
+| Unknown occupancy | D-51: passes the filter in search and Radar, labelled "ocupação não informada" | SPEC-005, SPEC-013 |
+| Lost-bid journeys and averages | D-52: lost-bid and cancelled journeys are not closed journeys | SPEC-019, SPEC-022, SPEC-027 |
+| Records about deleted people | D-53: name replaced by a neutral label, stable pseudonym per journey (lawyer to confirm) | SPEC-010 |
+| AI analysis for visitors | D-54: reading it requires an account | SPEC-024 |
+| WhatsApp switch and consent | D-55: no admin switch; consent collected with the terms | SPEC-025 |
+| Coupons | D-56: first charge only; once per subscriber | SPEC-026 |
+| Portfolio visibility (Q-23) | D-57: opt-in; the office publishes and can unpublish | SPEC-027 |
 
-### Numbers the specs introduced that need product sign-off
+### Numbers the specs introduced (approved)
 
-The PRD gives no value for these. Each is a spec-level choice, set as a configuration value where the spec says so.
+The PRD gave no value for these. The product owner approved all of them as written (D-58). Each is still set as a configuration value where the spec says so.
 
 | Value | Where |
 |---|---|

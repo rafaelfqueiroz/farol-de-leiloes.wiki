@@ -33,7 +33,7 @@ A plataforma atende três personas. Uma mesma conta pode mudar de persona com o 
 
 A quantidade de jornadas que um assessor pode conduzir ao mesmo tempo depende do plano contratado (ver [Modelo de negócio](Modelo-de-Negócio)).
 
-No futuro, o histórico do assessor na plataforma formará um [portfólio público](RF-Portfólio-do-Assessor), para que buscadores possam escolher e contratar um assessor.
+No futuro, o escritório poderá publicar o histórico dele na plataforma como um [portfólio público](RF-Portfólio-do-Assessor), para que buscadores possam escolher e contratar um assessor. A publicação é opcional.
 
 ## Investidor
 
@@ -53,7 +53,7 @@ No futuro, o histórico do assessor na plataforma formará um [portfólio públi
 - Ver uma **carteira** com todos os seus imóveis, inclusive os conduzidos por **assessores diferentes**.
 - Usar tudo o que o buscador usa.
 
-**Como alguém vira investidor**: um assessor cadastra a pessoa como cliente. Se ela já tem conta de buscador, a mesma conta passa a ser de investidor. Cada investidor tem seu próprio login.
+**Como alguém vira investidor**: um assessor cadastra a pessoa como cliente. A pessoa recebe um convite e, ao aceitá-lo, passa a ser investidor. Se ela já tem conta de buscador, a mesma conta passa a ser de investidor. Cada investidor tem seu próprio login.
 
 ### Investidor autoassessorado
 

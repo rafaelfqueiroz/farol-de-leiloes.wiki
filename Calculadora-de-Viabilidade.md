@@ -24,7 +24,7 @@ A calculadora responde: **vale a pena dar esse lance?** Para quem investe, mostr
 | RF-CAL-08 | Comparar a rentabilidade mensal com a do CDI. | Todas | F1 |
 | RF-CAL-09 | Salvar, nomear, reabrir e excluir simulações. | Todas | F1 |
 | RF-CAL-10 | Anexar uma simulação a uma jornada como **plano** (ver [Jornada](RF-Jornada-de-Aquisição)). | A, AU | F2 |
-| RF-CAL-11 | Durante a jornada, recalcular os resultados usando o valor **real** de cada custo já registrado e o valor **previsto** dos demais. | A, AU, I | F2 |
+| RF-CAL-11 | Durante a jornada, recalcular os resultados por categoria de custo: enquanto a categoria está **aberta**, usar o **maior** entre o real registrado e o previsto; depois de **quitada** por quem conduz a jornada, usar somente o real. | A, AU, I | F2 |
 | RF-CAL-12 | O administrador define os valores padrão dos parâmetros (corretagem e alíquota do ganho de capital). A taxa do CDI é atualizada todo mês. | Adm | F1 |
 | RF-CAL-13 | Limite de simulações por plano: TBD. | — | TBD |
 
@@ -105,14 +105,14 @@ A calculadora responde: **vale a pena dar esse lance?** Para quem investe, mostr
 
 ### Durante a jornada
 
-25. Cada custo usa o valor **real** quando já foi registrado e o **previsto** quando não.
+25. Cada categoria de custo tem um valor vigente: se estiver **aberta**, `max(real, previsto)`, em que o real é o total já registrado na categoria; se estiver **quitada**, só o **real**. Exemplo: reforma prevista em R$ 18.000 e R$ 6.000 já registrados. Aberta, vale R$ 18.000; quitada, vale R$ 6.000. Se o real passar do previsto, vale o real, mesmo aberta.
 26. **Já aportado** = soma dos aportes registrados.
-27. **Falta aportar** = `Ks` (atualizado pela regra 25) − já aportado.
-28. Ao encerrar uma jornada de investimento, o **lucro realizado** usa o preço real de venda, os custos reais e o prazo real.
+27. **Falta aportar** = `Ks` (com os valores vigentes da regra 25) − já aportado.
+28. Ao encerrar uma jornada de investimento, o **lucro realizado** usa o preço real de venda, os custos reais e o prazo real. Numa jornada **encerrada sem venda** não há lucro realizado, só o total de custos.
 
 ## Exemplo
 
-Exemplo da apresentação original, à vista, sem manutenção mensal e sem comissão do leiloeiro:
+Exemplo da apresentação original, à vista, sem manutenção mensal e sem comissão do leiloeiro. É a **simulação inicial** (o plano da jornada), em que todos os custos são previstos e nenhuma categoria foi quitada; por isso as fórmulas 1 a 24 se aplicam sem a regra 25:
 
 | Item | Valor |
 |---|---|

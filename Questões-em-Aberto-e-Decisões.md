@@ -10,9 +10,8 @@
 | Q-16 | Métricas de sucesso. | [Métricas de sucesso](Métricas-de-Sucesso) |
 | Q-17 | Dossiê do imóvel com revisão humana: existe, como funciona e quem revisa. | [Análise pré-arremate](RF-Análise-Pré-Arremate) |
 | Q-18 | Normativo da Caixa: se e como pode ser usado. | [Escopo e fases](Escopo-e-Fases) |
-| Q-21 | Validação jurídica (LGPD) do tratamento de dados de terceiros e do prazo de retenção. | [Requisitos não funcionais](Requisitos-Não-Funcionais) |
+| Q-21 | Validação jurídica (LGPD) do tratamento de dados de terceiros, do prazo de retenção, da anonimização de registros (D-53) e da política de reembolso (D-48). | [Requisitos não funcionais](Requisitos-Não-Funcionais) |
 | Q-22 | Como o buscador contrata um assessor a partir do portfólio. | [Portfólio do assessor](RF-Portfólio-do-Assessor) |
-| Q-23 | Aparecer no portfólio é opcional para o assessor? | [Portfólio do assessor](RF-Portfólio-do-Assessor) |
 | Q-24 | Regras das avaliações de assessores: escala, moderação e direito de resposta. | [Portfólio do assessor](RF-Portfólio-do-Assessor) |
 | Q-25 | Quantidade mínima de jornadas de investimento encerradas para exibir a rentabilidade média do assessor sem identificar clientes. | [Portfólio do assessor](RF-Portfólio-do-Assessor) |
 
@@ -34,6 +33,7 @@
 | Q-14 | Frequência dos alertas. | D-37 |
 | Q-19 | Retenção de dados e documentos. | D-38 |
 | Q-20 | Metas de tempo de resposta. | D-39 |
+| Q-23 | Aparecer no portfólio é opcional para o assessor? | D-57 |
 
 ## Decisões
 
@@ -59,7 +59,7 @@
 | D-18 | 29/10/2026 | Aplicação **web responsiva**, sem aplicativo nativo. |
 | D-19 | 29/10/2026 | ~~Os prazos médios das fases são calculados a partir das jornadas da plataforma.~~ Substituída pela D-32. |
 | D-20 | 29/10/2026 | A análise jurídica é uma funcionalidade da plataforma, feita pela IA a partir dos documentos ou registrada manualmente pelo assessor. |
-| D-21 | 29/10/2026 | Canais de notificação: e-mail e WhatsApp, com o WhatsApp desativado inicialmente. |
+| D-21 | 29/10/2026 | Canais de notificação: e-mail e WhatsApp, com o WhatsApp desativado inicialmente. (parcialmente substituída pela D-55) |
 | D-22 | 29/10/2026 | O PRD descreve as fórmulas da calculadora. Enquanto a calculadora da Efetive não chega, usa-se uma proposta própria. |
 | D-23 | 29/10/2026 | Metas: dados atualizados todo dia, disponibilidade de 99,5% ao mês e WCAG 2.1 AA. |
 | D-24 | 29/10/2026 | Sem perfil de ocupantes pelo CPF. A IA aponta riscos e não dá parecer jurídico. |
@@ -79,3 +79,21 @@
 | D-38 | 29/10/2026 | Retenção: documentos por **5 anos** depois do encerramento da jornada; dados pessoais de contas encerradas excluídos em até **30 dias**, salvo obrigação legal. A confirmar com o advogado. |
 | D-39 | 29/10/2026 | Tempo de resposta (95% das requisições, 4G): busca e páginas de imóvel até **2 s**; painéis e jornadas até **3 s**. |
 | D-40 | 29/10/2026 | **Portfólio público do assessor** na F3, com prazo médio por fase, jornadas encerradas, rentabilidade média realizada e avaliações dos investidores. A forma de contratação ainda está em aberto. |
+| D-41 | 30/10/2026 | Quem conduz pode **cancelar** uma jornada em andamento, com **motivo obrigatório**. Ela fecha com o resultado "cancelada", libera a vaga do limite (do plano ou das 3 do autoassessorado) e fica somente leitura. Não entra nas médias, no mínimo de 5 jornadas, nos números realizados da carteira nem no portfólio. O investidor é avisado. |
+| D-42 | 30/10/2026 | Cada categoria de custo fica **aberta** até quem conduz marcá-la como **quitada**. Aberta, a projeção usa o maior valor entre o real e o previsto; quitada, usa só o real. Isso substitui a leitura literal da fórmula 25 ("o primeiro valor real substitui o previsto") e bate com o exemplo do RF-INV-09. |
+| D-43 | 30/10/2026 | Pular **Vender** numa jornada de investimento é permitido. A jornada fecha como "**encerrada sem venda**", com extrato de custos e sem lucro realizado, e fica fora dos números de retorno realizado (carteira e portfólio). |
+| D-44 | 30/10/2026 | Se **Desocupar** foi pulada, quem conduz informa a data de entrega das chaves ao encerrar a jornada residencial. |
+| D-45 | 30/10/2026 | Cadastrar um cliente pelo e-mail envia um **convite**; o vínculo só vale quando o investidor **aceita**. **Qualquer das partes** (assessor/escritório ou investidor) pode encerrar o vínculo, com os mesmos efeitos: jornadas em andamento ficam com o escritório e o investidor deixa de vê-las; jornadas encerradas continuam visíveis, somente leitura (D-28). |
+| D-46 | 30/10/2026 | Sair do modo autoassessorado só é permitido **sem jornada em andamento** como condutor. As jornadas encerradas continuam visíveis, somente leitura. Depois, a conta pode ser cliente de um escritório ou voltar a ser autoassessorada. |
+| D-47 | 30/10/2026 | Plano vencido (falha de pagamento ou cancelamento que chega ao fim do período pago): tudo continua por **10 dias de carência**. Depois, o escritório fica **somente leitura** (sem novas jornadas nem alterações em jornadas, perfis, clientes ou documentos) até pagar de novo. Os investidores continuam lendo suas jornadas. Nada é apagado. |
+| D-48 | 30/10/2026 | Reembolso integral se a **primeira** assinatura for cancelada em até **7 dias** da contratação (direito de arrependimento, CDC art. 49). Depois, o cancelamento vale ao fim do período pago, sem reembolso parcial. A confirmar com o advogado (Q-21). |
+| D-49 | 30/10/2026 | Em **fins de semana e feriados nacionais**, lista da Caixa ausente significa "sem atualização": não é falha, não alerta o administrador e não gera resumo. Em **dias úteis**, é falha e alerta o administrador. |
+| D-50 | 30/10/2026 | A coleta da Caixa não usa disfarce nem contorna proteção contra robôs, limita a taxa de requisições e, se a Caixa bloquear ou exigir verificação, para e tenta de novo mais tarde. O contorno que existe hoje no código deve ser removido (RNF-04). |
+| D-51 | 30/10/2026 | Ocupação desconhecida **passa** no filtro de ocupação da busca e no critério do Radar, com o rótulo "ocupação não informada". Outros atributos desconhecidos seguem a regra de cada spec. |
+| D-52 | 30/10/2026 | Jornadas de lance não vencedor e jornadas canceladas (D-41) **não contam** como encerradas para os prazos médios, o mínimo de 5 jornadas e o portfólio. |
+| D-53 | 30/10/2026 | Quando o investidor exclui a conta, ou um membro sai ou é removido do escritório, o **nome** é trocado por "usuário removido" no histórico das jornadas e nos registros do escritório, com um pseudônimo estável por pessoa dentro da jornada (RNF-15). As jornadas ficam pelo prazo de retenção (D-38). Perfis de um investidor excluído que não tenham jornada são apagados. A confirmar com o advogado (Q-21). |
+| D-54 | 30/10/2026 | Ler a análise por IA exige **conta**; o visitante vê apenas que existe uma análise. |
+| D-55 | 30/10/2026 | WhatsApp: **sem chave de ativação**; o canal fica ligado assim que for lançado. O consentimento é coletado **junto com os termos** no cadastro e pedido **uma vez** às contas anteriores ao canal. Continua a escolha de canal por evento (RF-NOT-03) e é preciso telefone verificado. Substitui a parte "desativado inicialmente" da D-21. |
+| D-56 | 30/10/2026 | Cupom desconta **só a primeira cobrança**, e cada assinante usa um mesmo cupom **uma vez**. |
+| D-57 | 30/10/2026 | Portfólio do assessor é **opcional (opt-in)**: a página só fica pública depois que o escritório decide publicá-la, e ele pode despublicá-la quando quiser. Responde a Q-23. |
+| D-58 | 30/10/2026 | Os 19 valores introduzidos pelas specs (ver [índice de specs](Specs)) estão **aprovados** como escritos. Os que as specs marcam como configuração continuam configuráveis. |

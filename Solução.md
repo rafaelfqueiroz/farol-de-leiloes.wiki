@@ -39,6 +39,8 @@ A ordem é fixa, com uma exceção: **Desocupar** pode correr em paralelo com **
 | **Reformar** | Checklist por etapa da obra, custo real e fotos. |
 | **Vender** | Preço, anúncio, visitas, aprovação do financiamento do comprador na Caixa e extrato final com o lucro. |
 
+Quem conduz também pode **cancelar** uma jornada em andamento, informando o motivo. A jornada cancelada é encerrada, fica somente leitura e não entra nas médias nem no portfólio.
+
 Em cada fase, o investidor vê o tempo decorrido, recebe uma mensagem a cada avanço e encontra os documentos e fotos em um só lugar. Quando o assessor já tem 5 ou mais jornadas encerradas, o investidor também vê o prazo médio desse assessor para cada fase e se a fase está no prazo.
 
 ## Como cada problema é tratado

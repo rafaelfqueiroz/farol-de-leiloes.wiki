@@ -38,7 +38,7 @@ As fases abaixo agrupam os requisitos em entregas que fazem sentido sozinhas. El
 
 ### F2. Conduzir e acompanhar
 **Objetivo**: o assessor conduz as compras na plataforma, e o investidor acompanha sem precisar perguntar.
-- Jornada de aquisição completa, com fases opcionais, checklists, documentos, fotos e custos reais.
+- Jornada de aquisição completa, com fases opcionais, checklists, documentos, fotos e custos reais, e com a possibilidade de cancelar uma jornada em andamento.
 - Investidor autoassessorado (até 3 jornadas em andamento).
 - Portal do investidor: etapa atual, prazos, mensagens a cada avanço, documentos e relatórios financeiros.
 - Carteira consolidada, inclusive com mais de um assessor.
@@ -47,6 +47,6 @@ As fases abaixo agrupam os requisitos em entregas que fazem sentido sozinhas. El
 ### F3. Automatizar e ampliar
 **Objetivo**: reduzir o trabalho manual, ampliar os canais e aproximar buscadores de assessores.
 - Análise documental e jurídica por IA, a partir dos documentos do imóvel.
-- Notificações por WhatsApp.
+- Notificações por WhatsApp, sem chave de ativação, para quem consentiu.
 - Cupons de desconto.
-- Portfólio público do assessor (ideia em detalhamento; ver [Portfólio do assessor](RF-Portfólio-do-Assessor)).
+- Portfólio público do assessor (opcional para o escritório; ideia em detalhamento; ver [Portfólio do assessor](RF-Portfólio-do-Assessor)).

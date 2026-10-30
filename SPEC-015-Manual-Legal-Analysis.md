@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Draft |
 | **Issue** | [#15](https://github.com/rafaelfqueiroz/farol-de-leiloes/issues/15) |
-| **PRD source** | [Análise pré-arremate](RF-Análise-Pré-Arremate) (RF-ANA-01, RF-ANA-02, RF-ANA-06), [Requisitos não funcionais](Requisitos-Não-Funcionais) (RNF-20), [Decisões](Questões-em-Aberto-e-Decisões) (D-14, D-20, D-24) |
+| **PRD source** | [Análise pré-arremate](RF-Análise-Pré-Arremate) (RF-ANA-01, RF-ANA-02, RF-ANA-06), [Requisitos não funcionais](Requisitos-Não-Funcionais) (RNF-20), [Decisões](Questões-em-Aberto-e-Decisões) (D-14, D-20, D-24, D-53) |
 | **Depends on** | [SPEC-005](SPEC-005-Public-Search-Property-Page), [SPEC-011](SPEC-011-Offices-Members-Clients) |
 | **Required by** | [SPEC-013](SPEC-013-Investor-Profile-Radar), [SPEC-016](SPEC-016-Acquisition-Journey), [SPEC-021](SPEC-021-Investor-Portal), [SPEC-024](SPEC-024-AI-Document-Analysis) |
 | **Milestone** | M4 |
@@ -28,7 +28,7 @@ The second tension is **who sees the analysis, and when**. Before the bid, the a
 | BR-015-03 | Each risk has a category and a description. Categories: occupation; debts and who pays them; encumbrances and restrictions on the *matrícula*; lawsuits affecting the property; divergence of area or address; other. (RF-ANA-01) |
 | BR-015-04 | A conclusion of "favourable with reservations" or "unfavourable" requires at least one risk. (RF-ANA-01) |
 | BR-015-05 | An analysis is attached to one Caixa property and owned by the conductor that recorded it. A conductor has at most one analysis per property. (RF-ANA-01, RF-ANA-02) |
-| BR-015-06 | Every save creates a new **revision** that records its author and time. Earlier revisions are kept and can be viewed. The author of a revision stays named after leaving the office. (RF-ANA-01, D-14) |
+| BR-015-06 | Every save creates a new **revision** that records its author and time. Earlier revisions are kept and can be viewed. When the author is removed from the office, leaves it, or deletes their account, the revision stays but shows "usuário removido" with a stable pseudonym in place of the name, so revisions by the same person remain distinguishable (SPEC-002, BR-002-19). (RF-ANA-01, D-14, D-53) |
 | BR-015-07 | Members of the owning conductor see the current analysis, and can open its history, from the property page and from the property's Radar opportunities (SPEC-013). Public property pages, searchers and other conductors never see it. (RF-ANA-01, RF-ANA-02) |
 | BR-015-08 | An analysis remains available after its property becomes unavailable or leaves the Caixa listings. (RF-ANA-02) |
 | BR-015-09 | An analysis can be deleted only while no journey run by the same conductor exists for that property. After that it can only be revised. (RF-ANA-02) |
@@ -68,7 +68,7 @@ The second tension is **who sees the analysis, and when**. Before the bid, the a
 - [ ] Two offices analyse the same property independently, each sees only its own, and either can delete its own without affecting the other's.
 - [ ] A self-advised investor records an analysis that only they can see.
 - [ ] The analysis is reachable from the property's Radar opportunity for the conductor's members.
-- [ ] A member removed from the office loses access to its analyses. Their revisions stay in the history under their name.
+- [ ] A member removed from the office loses access to its analyses. Their revisions stay in the history, shown as "usuário removido" with a stable pseudonym instead of their name (D-53).
 - [ ] Once the property becomes unavailable, the analysis is still accessible from the conductor's view.
 - [ ] Deleting an analysis works while no journey exists. Once the conductor has started a journey for that property, deletion is refused and revision still works.
 - [ ] (F2) The investor of a journey sees the analysis read-only with its history. A write attempt is refused. An investor with two offices sees, on each journey, only the analysis of the office running it.
@@ -101,3 +101,4 @@ The second tension is **who sees the analysis, and when**. Before the bid, the a
 | DL-015-06 | **Privacy is enforced by structure (no person fields, no person search). Free text is not scanned** (RNF-20). | Block text that matches a CPF pattern; flag names automatically | Pattern matching misfires on *matrícula*, lawsuit and registry numbers, which are legitimate property data, and it cannot recognise names reliably. A false block would stop an advisor recording a real lawsuit. Structure stops the profiling RNF-20 forbids: no person record is created and nothing is searchable by person. |
 | DL-015-07 | **Deletion is locked once the conductor runs a journey for the property.** *(Spec-level.)* | Always deletable; never deletable | Deleting an analysis behind a running journey removes the investor's record of why they bought. Never allowing deletion keeps drafts an advisor abandoned before any bid. |
 | DL-015-08 | **Attachments: PDF, JPEG or PNG, up to 20 MB each and 20 per analysis.** *(Spec-level numbers.)* | No limits; any file type | Executable or unknown file types are a malware path to investors' devices. Unbounded size and count make storage cost unpredictable. The limits cover scanned registry records and photographed notices, and can be revisited. |
+| DL-015-09 | **A departed author's revisions stay, with the name replaced by "usuário removido" and a stable pseudonym** (D-53). | Keep the author's name visible (the earlier rule); delete or merge the revisions | The history of revisions is what lets the investor see how the opinion changed. The name of a person who has left, or who asked for erasure, is not needed for that, and the pseudonym still shows which revisions came from the same person. |

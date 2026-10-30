@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Draft |
 | **Issue** | [#26](https://github.com/rafaelfqueiroz/farol-de-leiloes/issues/26) |
-| **PRD source** | [Contas e planos](RF-Contas-e-Planos) (RF-CON-15, RF-CON-16), [Suporte e administração](RF-Suporte-e-Administração) (RF-ADM-04), [Modelo de negócio](Modelo-de-Negócio) |
+| **PRD source** | [Contas e planos](RF-Contas-e-Planos) (RF-CON-15, RF-CON-16), [Suporte e administração](RF-Suporte-e-Administração) (RF-ADM-04), [Modelo de negócio](Modelo-de-Negócio), [Decisões](Questões-em-Aberto-e-Decisões) (D-56) |
 | **Depends on** | [SPEC-012](SPEC-012-Plans-Subscriptions) |
 | **Required by** | — |
 | **Milestone** | M8 |
@@ -13,7 +13,7 @@
 
 Platform administrators create discount coupons — a percentage or a fixed amount, with an expiry date and a usage limit — and users apply them when they subscribe to a plan (RF-CON-15, RF-ADM-04). Coupons are a commercial lever for launches, partnerships and onboarding offices.
 
-The constraint that shaped this spec is that **the PRD defines the coupon's attributes but not its commercial reach**: it does not say how many billing periods a discount lasts, whether one subscriber can reuse a code, or which plans a coupon covers, and plans themselves are still TBD (Q-15). A coupon that is too generous by default leaks revenue in every recurring charge for as long as the subscription lives, and that cannot be undone after the fact. This spec takes the narrowest reading on each point — first charge only, once per subscriber, at new subscriptions only — and records each as a decision that can be widened later without breaking existing coupons.
+The constraint that shaped this spec is that **the PRD defines the coupon's attributes but not its commercial reach**: it does not say how many billing periods a discount lasts, whether one subscriber can reuse a code, or which plans a coupon covers, and plans themselves are still TBD (Q-15). A coupon that is too generous by default leaks revenue in every recurring charge for as long as the subscription lives, and that cannot be undone after the fact. This spec takes the narrowest reading on each point — first charge only, once per subscriber (both confirmed by the product owner, D-56), at new subscriptions only — and records each as a decision that can be widened later without breaking existing coupons.
 
 The second constraint is that the usage limit has to hold under concurrency. Two people checking out at the same moment with the last remaining use must not both get the discount.
 
@@ -36,8 +36,8 @@ The second constraint is that the usage limit has to hold under concurrency. Two
 | ID | Rule |
 |---|---|
 | BR-026-08 | A coupon applies only when contracting a new subscription to a paid plan through the platform (SPEC-012). It does not apply to plan changes, renewals or reactivations of an existing subscription (RF-CON-15). |
-| BR-026-09 | The discount applies to the first charge of the subscription only; later recurring charges are at full price (RF-CON-15). |
-| BR-026-10 | Each subscriber — the office for an advisor plan, the account for any other plan (SPEC-012) — can redeem a given coupon at most once (RF-CON-15). |
+| BR-026-09 | The discount applies to the first charge of the subscription only; later recurring charges are at full price (RF-CON-15, D-56). |
+| BR-026-10 | Each subscriber — the office for an advisor plan, the account for any other plan (SPEC-012) — can redeem a given coupon at most once (RF-CON-15, D-56). |
 | BR-026-11 | Before confirming, the user sees the coupon applied: the discount, the plan price and the discounted first charge. The discounted charge is never below zero (RF-CON-15). |
 | BR-026-12 | A rejected code shows the reason: not found, expired, exhausted, deactivated, already used by this subscriber, or not applicable to this operation (RF-CON-15). |
 | BR-026-13 | Validity is checked by the server when the checkout is created and the discount actually charged comes from that server check, never from a value sent by the browser (RF-CON-16, RNF-12). |
@@ -75,8 +75,8 @@ The second constraint is that the usage limit has to hold under concurrency. Two
 
 | # | Decision | Alternatives considered | Rationale |
 |---|---|---|---|
-| DL-026-01 | **The discount applies to the first charge only.** | A number of months set per coupon; forever | The PRD only says a coupon applies "na contratação". A recurring discount granted by mistake keeps reducing revenue on every charge of a live subscription and cannot be withdrawn without breaking the customer's expectation. A per-coupon duration can be added later; existing first-charge coupons stay valid. |
-| DL-026-02 | **Each subscriber redeems a given coupon at most once.** | Unlimited reuse within the total limit | Without it, one office can cancel and re-subscribe to consume a coupon repeatedly. The PRD's "limite de usos" is a total; the per-subscriber rule is an additional restriction recorded as a PRD point to confirm. |
+| DL-026-01 | **The discount applies to the first charge only** (D-56). | A number of months set per coupon; forever | The PRD only says a coupon applies "na contratação". A recurring discount granted by mistake keeps reducing revenue on every charge of a live subscription and cannot be withdrawn without breaking the customer's expectation. A per-coupon duration can be added later; existing first-charge coupons stay valid. |
+| DL-026-02 | **Each subscriber redeems a given coupon at most once** (D-56). | Unlimited reuse within the total limit | Without it, one office can cancel and re-subscribe to consume a coupon repeatedly. The PRD's "limite de usos" is a total; the per-subscriber rule is an additional restriction, confirmed by the product owner in D-56. |
 | DL-026-03 | **Coupons apply to new subscriptions only, on any paid plan.** | Also plan changes and renewals; per-plan restriction | "Contratação" means contracting. Plan changes have prorating rules (SPEC-012) that a discount would complicate. A per-plan restriction needs plans that do not exist yet (Q-15). |
 | DL-026-04 | **A use is reserved at checkout start and confirmed on payment.** | Count at validation; count only at payment confirmation | Counting at validation burns uses on abandoned checkouts. Counting only at payment lets concurrent checkouts exceed the limit. Reservation with release on expiry holds the limit exactly and returns abandoned uses. |
 | DL-026-05 | **After the first redemption, code and discount are locked; deactivation is final.** | Everything editable; reactivation allowed | Changing a redeemed coupon's discount makes past redemptions inconsistent with the coupon they reference. Reactivation would revive a code that may have been circulated after it was withdrawn; creating a new coupon is explicit. |

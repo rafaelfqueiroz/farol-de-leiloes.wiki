@@ -17,7 +17,7 @@ A análise pré-arremate acontece **antes** da jornada de aquisição. Ela reún
 | ID | Requisito | Persona | Fase |
 |---|---|---|---|
 | RF-BUS-01 | Buscar imóveis **disponíveis** da Caixa, com dados atualizados todo dia. | Todas | F1 |
-| RF-BUS-02 | Filtrar por estado, cidade, bairro, tipo de imóvel, modalidade de venda, faixa de preço, desconto mínimo sobre a avaliação, formas de pagamento aceitas (recursos próprios, FGTS, financiamento) e situação de ocupação. | Todas | F1 |
+| RF-BUS-02 | Filtrar por estado, cidade, bairro, tipo de imóvel, modalidade de venda, faixa de preço, desconto mínimo sobre a avaliação, formas de pagamento aceitas (recursos próprios, FGTS, financiamento) e situação de ocupação. O imóvel com ocupação **desconhecida** passa no filtro de ocupação e aparece com o rótulo "ocupação não informada". | Todas | F1 |
 | RF-BUS-03 | Não mostrar como ativos os imóveis cuja data de venda já passou ou que deixaram de estar disponíveis. | Todas | F1 |
 | RF-BUS-04 | Ordenar resultados por preço, desconto e data do leilão. | Todas | F1 |
 | RF-BUS-05 | Descrever a busca em linguagem natural, por exemplo "casa em Natal até 200 mil que aceite financiamento", e ver os filtros preenchidos para revisar antes de buscar. | Todas | F1 |
@@ -27,7 +27,7 @@ A análise pré-arremate acontece **antes** da jornada de aquisição. Ela reún
 | RF-BUS-09 | Ativar alertas em um filtro salvo para ser avisado de imóveis novos e mudanças (ver [Notificações](RF-Notificações)). | Todas | F1 |
 | RF-BUS-10 | Criar lembretes para datas de um imóvel, como abertura de proposta ou data do leilão, escolhendo a antecedência. | Todas | F1 |
 | RF-BUS-11 | Enviar um imóvel da busca direto para a calculadora de viabilidade, com os dados do imóvel já preenchidos. | Todas | F1 |
-| RF-BUS-12 | A busca (RF-BUS-01 a RF-BUS-06) e as páginas dos imóveis são **públicas**, sem login. Favoritos, filtros salvos, alertas, lembretes e calculadora exigem conta; ao tentar usá-los, o visitante é convidado a entrar ou criar conta. | Visitante, todas | F1 |
+| RF-BUS-12 | A busca (RF-BUS-01 a RF-BUS-06) e as páginas dos imóveis são **públicas**, sem login. Favoritos, filtros salvos, alertas, lembretes, calculadora e a leitura da análise por IA exigem conta; ao tentar usá-los, o visitante é convidado a entrar ou criar conta. | Visitante, todas | F1 |
 
 ---
 
@@ -76,7 +76,7 @@ O Radar cruza **todo dia** os imóveis da Caixa com cada perfil ativo e calcula 
 1. **Critérios eliminatórios**: o imóvel fica de fora se não atender a qualquer um destes:
    - localização fora das cidades do perfil;
    - preço acima do preço máximo;
-   - perfil não aceita imóvel ocupado e o imóvel está ocupado;
+   - perfil não aceita imóvel ocupado e o imóvel está ocupado (se a ocupação for **desconhecida**, o imóvel passa e aparece com o rótulo "ocupação não informada");
    - perfil precisa de financiamento e o imóvel não aceita financiamento.
 2. **Critérios de pontuação**: o encaixe é a média ponderada dos critérios atendidos:
 
@@ -106,7 +106,7 @@ A análise aponta riscos do imóvel antes do lance: no edital, na matrícula, no
 |---|---|---|---|
 | RF-ANA-01 | O assessor registra a análise de um imóvel com: conclusão (favorável, favorável com ressalvas, desfavorável), lista de riscos encontrados, observações e anexos. | A, AU | F1 |
 | RF-ANA-02 | A análise registrada fica associada ao imóvel e, se houver jornada, aparece para o investidor. | A, I | F2 |
-| RF-ANA-03 | A IA lê os documentos do imóvel (edital e matrícula) e aponta riscos: ocupação, débitos e quem os paga, ônus e restrições na matrícula, processos judiciais que afetem o imóvel e divergências de área ou endereço. Cada risco indica o trecho do documento de origem. | Todas | F3 |
+| RF-ANA-03 | A IA lê os documentos do imóvel (edital e matrícula) e aponta riscos: ocupação, débitos e quem os paga, ônus e restrições na matrícula, processos judiciais que afetem o imóvel e divergências de área ou endereço. Cada risco indica o trecho do documento de origem. Ler a análise da IA exige **conta**; o visitante vê apenas que existe uma análise para o imóvel. | Todas | F3 |
 | RF-ANA-04 | O assessor pode revisar, corrigir e completar a análise da IA antes de registrá-la como sua. | A, AU | F3 |
 | RF-ANA-05 | Toda análise feita pela IA mostra, de forma visível, que aponta riscos e **não é parecer jurídico**. | Todas | F3 |
 | RF-ANA-06 | A análise se limita a informações ligadas ao imóvel e à matrícula. Não cria ficha nem perfil do ocupante ou do proprietário a partir do CPF (ver [Requisitos não funcionais](Requisitos-Não-Funcionais)). | Todas | F1 |
