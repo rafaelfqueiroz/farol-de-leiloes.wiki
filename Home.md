@@ -6,6 +6,8 @@ Este wiki é a **fonte da verdade** sobre o produto Farol dos Leilões: o que el
 
 O PRD descreve o produto, não a implementação. Documentos técnicos (arquitetura, API, guia de desenvolvimento) ficam no repositório, em `docs/`, e são escritos em inglês.
 
+O PRD é dividido em **especificações** (unidades de implementação, em inglês), listadas no [índice de specs](Specs). Cada spec tem uma issue no projeto [Auctions Manager V2](https://github.com/users/rafaelfqueiroz/projects/4), que acompanha a implementação. Em caso de divergência, o PRD prevalece.
+
 ## Status do documento
 
 | Item | Valor |

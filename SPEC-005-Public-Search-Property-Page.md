@@ -1,0 +1,107 @@
+# SPEC-005 — Public Search & Property Page
+
+| | |
+|---|---|
+| **Status** | Draft |
+| **Issue** | [#5](https://github.com/rafaelfqueiroz/farol-de-leiloes/issues/5) |
+| **PRD source** | [Análise pré-arremate](RF-Análise-Pré-Arremate#busca-de-imóveis) (RF-BUS-02, RF-BUS-04, RF-BUS-06, RF-BUS-12), [Contas, papéis e planos](RF-Contas-e-Planos) (RF-CON-20), [Requisitos não funcionais](Requisitos-Não-Funcionais) (RNF-27) |
+| **Depends on** | [SPEC-004](SPEC-004-Caixa-Daily-Import) |
+| **Required by** | [SPEC-006](SPEC-006-Natural-Language-Search), [SPEC-007](SPEC-007-Favorites-Saved-Filters-Reminders), [SPEC-013](SPEC-013-Investor-Profile-Radar), [SPEC-014](SPEC-014-Viability-Calculator), [SPEC-015](SPEC-015-Manual-Legal-Analysis) |
+| **Milestone** | M1 |
+
+# Description
+
+Search is the product's front door. It answers P1, finding Caixa properties without combing through the bank's site. It is also the only feature a person can use before creating an account. The PRD made search and property pages **public** (D-29, RF-BUS-12). Everything that remembers something about the person (favorites, saved filters, alerts, reminders, the calculator) needs an account. This spec draws that line and states the filtering, sorting and property-page rules every later feature builds on: the Radar's eligibility checks, the calculator's pre-filled data and the legal analysis all start from a property found here.
+
+One constraint shaped the filtering rules: **not every property has every attribute known at all times.** Payment methods, occupancy and photos come from Caixa detail pages, which are collected under a daily budget (SPEC-004, BR-004-18). A newly listed property can be searchable for a day or more with those fields **unknown**. Search therefore never presents an unknown value as a match: a filter on an attribute returns only properties known to satisfy it. The property page says what is still pending rather than leaving a gap that looks like "no".
+
+The other constraint is legal. The platform shows Caixa properties but does not sell them. Bids and payments happen in Caixa's official channels (PR-03), and the page must say so (RNF-27).
+
+# Business rules
+
+## Access
+
+| ID | Rule |
+|---|---|
+| BR-005-01 | Search, results, property pages and natural-language search (SPEC-006) can be used without an account or sign-in (RF-BUS-12, RF-CON-20, D-29). |
+| BR-005-02 | Visitors can see the actions that need an account (favorite, save filter, turn on alerts, create a reminder, open the viability calculator). Using one of them asks the visitor to sign in or create an account, and nothing is saved for a visitor (RF-BUS-12, RF-CON-20). |
+| BR-005-03 | When a visitor signs in or creates an account from that prompt, they return to the search or property page they were on, with the same filters. |
+| BR-005-04 | The server refuses account-only operations from unauthenticated requests, whatever the interface shows (RF-CON-20; SPEC-002). |
+| BR-005-05 | Nothing in this spec depends on plan or persona. Visitors and every persona get the same search, results and property pages (RF-BUS-12). |
+
+## Results
+
+| ID | Rule |
+|---|---|
+| BR-005-06 | Results contain only active properties (SPEC-004, BR-004-16). There is no option to include inactive ones (RF-BUS-02). |
+| BR-005-07 | Available filters: state, city, neighborhood, property type, sale modality, price range, minimum discount over appraisal, accepted payment methods (own resources, FGTS, financing) and occupancy status (occupied or unoccupied) (RF-BUS-02). |
+| BR-005-08 | Different filters combine with AND. Within a filter that takes several values (cities, neighborhoods, property types, modalities), a property matches if it has any of the selected values. For payment methods, a property matches only if it accepts **every** selected method (RF-BUS-02). |
+| BR-005-09 | City choices depend on the selected state, and neighborhood choices on the selected cities. Choices come from active properties (RF-BUS-02). |
+| BR-005-10 | The price range applies to the current minimum price, and the minimum discount to the discount, both as defined in SPEC-004 (BR-004-13, BR-004-14) (RF-BUS-02). |
+| BR-005-11 | When a filter on property type, payment methods or occupancy is set, properties whose value for that attribute is **unknown** are excluded (RF-BUS-02). |
+| BR-005-12 | Results can be sorted by price (lowest first or highest first), by discount (highest first) and by auction date (soonest first) (RF-BUS-04). |
+| BR-005-13 | The date sort uses the date of the current round (SPEC-004, BR-004-13). Properties without a date (open-ended rounds) come after all dated ones. Ties on any sort are broken by Caixa property number, so pages never repeat or skip a property (RF-BUS-04). |
+| BR-005-14 | The default sort is auction date, soonest first (RF-BUS-04). |
+| BR-005-15 | Results show the total number of matching properties and are paginated (RF-BUS-02). |
+| BR-005-16 | Each result shows the main photo (or a placeholder), property type, neighborhood and city, current minimum price, appraisal value, discount, modality and the current round's date (RF-BUS-04). |
+| BR-005-17 | The search page and the property page show the date and time of the last successful daily update in Brasília time (SPEC-004, BR-004-24) (RNF-02). |
+
+## Property page
+
+| ID | Rule |
+|---|---|
+| BR-005-18 | The property page shows: photos, description, address, appraisal value, current minimum price, discount, modality, sale rounds with their dates, accepted payment methods, expense rules, and access to the matrícula and the edital (RF-BUS-06). |
+| BR-005-19 | For properties with more than one round (for example SFI auctions with 1st and 2nd rounds), the page lists every round with its minimum price and date in Brasília time, and highlights the current round (RF-BUS-06). |
+| BR-005-20 | The expense rules state who pays IPTU and condominium fees, as published by Caixa for that sale. If Caixa has not published them, the page says "not informed", never a guessed default (RF-BUS-06). |
+| BR-005-21 | The matrícula and edital open from the page through the platform's stored copies (SPEC-004, BR-004-22). If a document is not available, the page says so (RF-BUS-06). |
+| BR-005-22 | Any field still **unknown** (SPEC-004, BR-004-15) is shown as "not yet available". It is never shown as empty, zero, "no" or "unoccupied" (RF-BUS-06). |
+| BR-005-23 | The page of an inactive or unavailable property is still reachable by its address. It is clearly marked as no longer available for sale, shows the last known data, and does not appear in search results (RF-BUS-06, RF-BUS-03). |
+| BR-005-24 | A property number the platform has never imported shows a "not found" page (RF-BUS-06). |
+| BR-005-25 | The property page states that the platform does not place bids or make payments to Caixa, and links to the property's page on Caixa's official site for that purpose (RNF-27). |
+| BR-005-26 | The property page links to the account features that start from a property: favorite and reminder (SPEC-007), viability calculator (SPEC-014) and legal analysis (SPEC-015). This spec defines only the links, and their access follows BR-005-02 (RF-BUS-12). |
+
+# Acceptance Criteria
+
+- [ ] With no session, a visitor can search, change filters and sort, page through results and open any property page with no sign-in prompt.
+- [ ] A visitor who clicks "favorite" is asked to sign in or create an account. After signing in they are back on the same property page, and nothing was saved before sign-in.
+- [ ] A request to create a favorite with no credentials is refused by the server with "unauthorized", even when sent outside the interface.
+- [ ] A signed-in searcher on any plan, a visitor and an advisor get identical results for the same filters.
+- [ ] Filter state = RN, cities = Natal and Parnamirim, type = house returns houses in either city and nothing outside RN.
+- [ ] Payment methods = FGTS and financing returns only properties that accept both. A property accepting only FGTS is excluded.
+- [ ] A property collected today with payment methods **unknown** is excluded when any payment-method filter is set, and included when none is.
+- [ ] Occupancy = unoccupied never returns a property whose occupancy is unknown.
+- [ ] Minimum discount = 40% excludes a property at 39.9% and includes one at 40.0%, using the platform-computed discount.
+- [ ] An SFI property drops out of a "maximum price R$ 150.000" filter while its 1st-round price is R$ 192.622, and appears from the 1st round's date and time (Brasília) when the 2nd-round price of R$ 140.000 becomes current.
+- [ ] An SFI property whose 2nd round is today at 10h00 Brasília appears in results at 09h59 and is gone at 10h00. Its page then shows the "no longer available" notice.
+- [ ] Sorting by auction date puts direct online sales (no date) after all dated properties. Paging through the whole result set with any sort returns each property exactly once.
+- [ ] The neighborhood list for Natal contains only neighborhoods that have active properties in Natal.
+- [ ] After a failed import day, the "last updated" time on search and property pages still shows the previous successful update.
+- [ ] A property page with expense rules not yet published shows "not informed" for IPTU and condominium.
+- [ ] A property page whose photos are not yet collected shows a placeholder and "not yet available", not a broken image.
+- [ ] Each property page shows the statement that bids and payments happen only at Caixa, with a working link to the Caixa listing.
+- [ ] A property marked unavailable a month ago still opens by URL, with the "no longer available" notice and its last known data.
+- [ ] An unknown property number shows the "not found" page.
+- [ ] Dates on results and property pages show Brasília time even when the visitor's device is set to another time zone.
+
+# Out of Scope
+
+- Natural-language search (SPEC-006).
+- Favorites, saved filters and reminders behavior (SPEC-007). Alerts (SPEC-008). This spec covers only their entry points.
+- Plan-based limits on account features (favorites, saved filters, alerts, simulations): TBD in PRD (Q-15).
+- Sign-in, sign-up and account rules (SPEC-001). Server-side permission framework (SPEC-002).
+- Response-time, availability, mobile and accessibility targets (SPEC-003). This spec relies on them and does not restate them.
+- Search by free-text keyword, map view, or comparing properties side by side. None of these is in the PRD.
+- Property fit (*encaixe*) scores and Radar lists (SPEC-013).
+- Interpreting the edital or matrícula contents (SPEC-015, SPEC-024).
+- Placing bids or making payments, which the platform never does (RNF-27).
+
+# Decision Logs
+
+| # | Decision | Alternatives considered | Rationale |
+|---|---|---|---|
+| DL-005-01 | **Search, property pages and natural-language search are public and not tied to any plan.** | Require sign-in to search. Gate natural-language search behind a paid plan. | D-29 and RF-BUS-12 make RF-BUS-01 to RF-BUS-06 public, and RF-BUS-05 (natural-language search) is in that range. Gating any of them would contradict the PRD and close the front door P1 is about. |
+| DL-005-02 | **Selected payment methods combine with AND.** | OR: the property accepts any of the selected methods. | A buyer selects the methods they intend to use. Someone planning to use FGTS plus financing cannot buy a property that takes only one of them. OR would show properties they cannot buy the way they plan to. The cost: a buyer who means "either" must run two searches. |
+| DL-005-03 | **Unknown attribute values are excluded when that attribute is filtered.** | Include them, marked "unknown". Treat unknown as "no". | Including them makes "accepts financing" return properties that may not, and a buyer who skips the "unknown" label bids on a property they cannot finance (fear "travar no fim", P2). Treating unknown as "no" is false data. Exclusion is temporary: the property appears once collected (SPEC-004, BR-004-19), and alerts report it then (SPEC-008, BR-008-16). |
+| DL-005-04 | **The default sort is auction date, soonest first.** | Highest discount first. Most recently listed first. | The PRD sets no default. Date-first puts deadlines in front, and a missed date cannot be recovered, while a missed discount can still be found later. Logged so the product owner can change it. |
+| DL-005-05 | **Pages of unavailable properties stay reachable, with a notice.** | Return "not found" once unavailable. | Favorites, reminders, legal analyses and journeys link to the property page after the sale. A "not found" page breaks all of them and loses the data the investor needs. RF-BUS-03 forbids showing them as *active*, not showing them at all. |
+| DL-005-06 | **After signing in from a prompt, the visitor returns to where they were.** | Send them to the home page. | Being sent elsewhere loses the property or filter set that made them sign up, and they have to redo the search. It is a small addition with no conflict with the PRD. |
