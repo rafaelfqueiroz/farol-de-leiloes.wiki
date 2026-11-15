@@ -101,3 +101,4 @@
 | D-60 | 30/10/2026 | Jornada cancelada **não gera extrato final**. O investidor continua vendo os custos registrados até o cancelamento. |
 | D-61 | 30/10/2026 | Na carteira, jornadas canceladas aparecem como linha "cancelada" com o valor aportado, **fora de todos os totais**. Jornadas de lance não vencedor não aparecem. |
 | D-62 | 30/10/2026 | Só jornadas **concluídas** podem ser avaliadas no portfólio. Jornadas canceladas e de lance não vencedor não recebem avaliação. |
+| D-63 | 15/11/2026 | O **e-mail da conta não pode ser alterado** por ninguém (conta com senha ou Google): é a identidade única de acesso. O perfil edita só **nome e telefone**; o e-mail aparece somente leitura. Altera RF-CON-04 e a SPEC-001 (BR-001-25/26, DL-001-04). Dados já guardados de CPF, data de nascimento, sexo e endereço **ficam sem uso até a SPEC-010**; o perfil deixa de mostrá-los e coletá-los. O consentimento de WhatsApp fica para a SPEC-010. |

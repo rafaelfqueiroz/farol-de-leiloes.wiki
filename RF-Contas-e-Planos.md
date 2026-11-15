@@ -17,7 +17,7 @@
 | RF-CON-01 | Criar conta com e-mail e senha, com confirmação do e-mail. | Todas | F1 |
 | RF-CON-02 | Entrar com conta Google. | Todas | F1 |
 | RF-CON-03 | Recuperar a senha por e-mail. | Todas | F1 |
-| RF-CON-04 | Editar dados do perfil: nome, e-mail e telefone. | Todas | F1 |
+| RF-CON-04 | Editar dados do perfil: nome e telefone. O e-mail é somente leitura: é a identidade única de acesso e não pode ser alterado (D-63). | Todas | F1 |
 | RF-CON-05 | Toda conta nova começa como **buscador**. | B | F1 |
 | RF-CON-06 | Uma conta passa a ter acesso de **assessor** ao contratar um plano de assessor. | A | F1 |
 | RF-CON-07 | O assessor cadastra um cliente pelo e-mail e a plataforma envia um **convite**. O vínculo só passa a valer quando o cliente **aceita**: quem já tem conta aceita ao entrar e passa a ter acesso de **investidor**; quem não tem conta cria a conta ao aceitar. Até o aceite, não há vínculo. | A, I | F1 |
