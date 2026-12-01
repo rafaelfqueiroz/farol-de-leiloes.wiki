@@ -112,7 +112,7 @@ The second tension is between the limit and journeys already under way. A journe
 # Out of Scope
 
 - Prices, tiers and the limit of each tier: TBD in PRD (Q-15).
-- Which features are free and which are paid for searchers and linked investors: TBD in PRD (Q-15).
+- Which features are free and which are paid for searchers and linked investors: TBD in PRD (Q-15), except one already decided: **natural-language search is included in the Standard and Premium plans and is not available to visitors or Free accounts** (D-64, RF-CON-22). SPEC-006 enforces it, and this spec only has to expose a subscriber's plan to it (issue #220).
 - Whether self-advised mode is paid, and its price: TBD in PRD (Q-15).
 - Limit of simulations per plan (RF-CAL-13): TBD in PRD (Q-15).
 - Discount coupons at checkout (RF-CON-15): SPEC-026. The coupon field is not on the plans page until that spec ships (owner decision 2026-11-18).

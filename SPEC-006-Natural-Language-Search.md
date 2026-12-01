@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Draft |
 | **Issue** | [#6](https://github.com/rafaelfqueiroz/farol-de-leiloes/issues/6) |
-| **PRD source** | [Análise pré-arremate](RF-Análise-Pré-Arremate#busca-de-imóveis) (RF-BUS-05) |
+| **PRD source** | [Análise pré-arremate](RF-Análise-Pré-Arremate#busca-de-imóveis) (RF-BUS-05, RF-BUS-12), [Contas, papéis e planos](RF-Contas-e-Planos) (RF-CON-22), [Decisões](Questões-em-Aberto-e-Decisões) (D-64) |
 | **Depends on** | [SPEC-005](SPEC-005-Public-Search-Property-Page) |
 | **Required by** | — |
 | **Milestone** | M1 |
@@ -15,13 +15,13 @@ Natural-language search lets a person type what they want, for example "casa em 
 
 The PRD wording sets the key constraint: the person sees the filters filled **to review before searching** (RF-BUS-05). The interpretation is a suggestion, not a search. Interpreting free text is error-prone, and a silent misreading (wrong state, a price limit read as a minimum, a "near the beach" quietly dropped) would show plausible but wrong results that the person has no reason to doubt. So the feature shows exactly what it understood, says what it did not understand, never guesses a value it is unsure of, and leaves the search itself to the ordinary filtered search (SPEC-005). The same filters always give the same results, whether typed by hand or filled from a sentence.
 
-Search is public (RF-BUS-12), so this feature is open to visitors too. That makes it the one public feature with a meaningful cost per use, and it needs abuse protection that does not require an account.
+Search is public (RF-BUS-12), but this feature is not: each interpretation is a paid AI call, and the owner does not want costs from people who pay nothing (D-64). It is limited to signed-in accounts on the Standard or Premium plan, and the server enforces that, not only the interface. Visitors and Free accounts see the feature locked, with an invitation to subscribe (visitors: create an account or sign in). Ordinary filtered search (SPEC-005) stays public. Because only paying accounts reach it, abuse protection works per account.
 
 # Business rules
 
 | ID | Rule |
 |---|---|
-| BR-006-01 | Anyone, including visitors without an account, can type a free-text description of the property they are looking for, in Brazilian Portuguese (RF-BUS-05, RF-BUS-12). |
+| BR-006-01 | A signed-in account on the **Standard or Premium** plan can type a free-text description of the property they are looking for, in Brazilian Portuguese (RF-BUS-05, RF-CON-22, D-64). Visitors and Free accounts cannot: the feature is shown locked, with an invitation to subscribe (visitors: create an account or sign in), and the server refuses their interpretation requests whatever the interface shows (RF-CON-16, issue #220). Filtered search stays public (RF-BUS-12). |
 | BR-006-02 | The interpretation fills only the filters defined in SPEC-005 (BR-005-07): state, city, neighborhood, property type, modality, price range, minimum discount, accepted payment methods and occupancy status (RF-BUS-05). |
 | BR-006-03 | The filled filters are shown in the normal filter controls for review and editing. The search runs only when the person confirms it, never automatically after interpretation (RF-BUS-05). |
 | BR-006-04 | An interpretation replaces the current filter set. Filters not mentioned in the description are cleared, not carried over from before (RF-BUS-05). |
@@ -31,13 +31,16 @@ Search is public (RF-BUS-12), so this feature is open to visitors too. That make
 | BR-006-08 | A city named without a state fills the state too, but only when the city is unambiguous (BR-006-06). Beyond that, no filter is filled unless the description states it. The interpretation adds no defaults (RF-BUS-05). |
 | BR-006-09 | The parts of the description that could not be turned into a filter (for example number of bedrooms, "perto da praia", or a sort order) are listed to the person as "not applied" (RF-BUS-05). |
 | BR-006-10 | If interpretation fails or takes longer than a configured time limit, the person is told it failed. The current filters stay as they were and no search runs (RF-BUS-05). |
-| BR-006-11 | Descriptions longer than a configured maximum length are refused before interpretation. Interpretations per visitor and per account are limited per time window (configurable). Over the limit, the person is told to wait or use the filters directly (RF-BUS-05). |
+| BR-006-11 | Descriptions longer than a configured maximum length are refused before interpretation. Interpretations per account are limited per time window (configurable). Over the limit, the person is told to wait or use the filters directly (RF-BUS-05). |
 | BR-006-12 | A confirmed search runs through the same filtered search as SPEC-005, so its results are identical to setting the same filters by hand (RF-BUS-05). |
 | BR-006-13 | The interpretation is checked against a maintained reference set of descriptions and expected filters (Acceptance Criteria). A change to the interpretation is released only if the whole reference set still passes (RF-BUS-05). |
 
 # Acceptance Criteria
 
-- [ ] A visitor without an account can type a description, see the filters filled, and run the search.
+- [ ] A signed-in Standard or Premium account can type a description, see the filters filled, and run the search.
+- [ ] A visitor and a Free account see the natural-language field locked, with the invitation (visitor: create an account or sign in; Free: subscribe), and ordinary filtered search keeps working for them.
+- [ ] An interpretation request from a visitor or a Free account, sent outside the interface, is refused by the server ("unauthorized" for no session, "forbidden" for a Free account) and the interpretation service is not called.
+- [ ] When a Standard account's plan lapses or is cancelled to the end of its paid period, the field becomes locked for it.
 - [ ] Every row of the reference set below fills exactly the expected filters, and nothing else:
 
 | Description | Expected filters | Reported as not applied |
@@ -55,7 +58,7 @@ Search is public (RF-BUS-12), so this feature is open to visitors too. That make
 - [ ] The person can edit any filled filter before confirming, and the search uses the edited values.
 - [ ] When the interpretation service is down, the person sees a failure message, the previous filters are unchanged, and no search with empty filters runs.
 - [ ] A description over the maximum length is refused with a message, without calling the interpretation.
-- [ ] A visitor exceeding the per-window limit is told to wait, and filtered search keeps working for them.
+- [ ] An account exceeding the per-window limit is told to wait, and filtered search keeps working for it.
 - [ ] Results of a confirmed interpreted search are identical, in content and order, to the same filters set by hand.
 - [ ] Filters filled by interpretation can be saved as a saved filter like any other filter set (SPEC-007).
 
@@ -65,7 +68,8 @@ Search is public (RF-BUS-12), so this feature is open to visitors too. That make
 - Conversational search, follow-up questions, or refining by chat. The PRD asks for one description that fills the filters.
 - Filters that do not exist in SPEC-005 (bedrooms, area, distance to places). Those parts are reported as not applied (BR-006-09), not supported.
 - Filling the sort order from the description.
-- Plan-based limits on natural-language use: TBD in PRD (Q-15). BR-006-11 is abuse protection, not a plan limit.
+- Plan-based quotas on natural-language use (for example a monthly number per plan): TBD in PRD (Q-15). BR-006-11 is abuse protection, not a plan quota. Which plans have access at all is settled (D-64).
+- Interpretation for visitors or Free accounts, including a limited free trial of it. The owner excluded them (D-64).
 - Keeping a history of the descriptions people typed. Nothing in the PRD calls for it.
 - Saving the description text as part of a saved filter. Saved filters store filter values (SPEC-007).
 
@@ -78,5 +82,6 @@ Search is public (RF-BUS-12), so this feature is open to visitors too. That make
 | DL-006-03 | **Parts that could not be applied are shown, not silently dropped.** | Drop them quietly. | "terreno perto da praia" returning every plot in the state, with no sign "perto da praia" was ignored, is the silent misreading the description warns about. Showing it lets the person refine by hand. |
 | DL-006-04 | **Ambiguous locations are left unfilled.** | Pick the most likely match (for example the most populous city of that name). | A wrong state sends the person to the wrong side of the country, with results that look valid. Asking costs one click. Guessing wrong costs trust in every later interpretation. |
 | DL-006-05 | **Filled values are checked against the real option lists.** | Accept whatever text the interpretation produces. | Unchecked values ("Natal/RN", a neighborhood misspelled) match nothing and give an empty result that looks like "no properties". Checking keeps the review screen honest: anything shown as filled will actually filter. |
-| DL-006-06 | **Abuse is limited by length and rate, with no account required.** | Require sign-in for natural-language search. No limit. | Requiring sign-in contradicts RF-BUS-12, which makes RF-BUS-05 public. With no limit, a public endpoint driving a paid interpretation service can be run up by scripts. Rate limits keep it open to people and closed to bulk use. |
+| DL-006-06 | **Abuse is limited by length and rate per account.** (Rewritten 2026-12-01: it used to say "with no account required", before D-64 and DL-006-08.) | No limit. Rate limit per visitor. | Even with paying accounts only, a script or a shared login can run up a paid interpretation service. Length and rate limits keep it open to people and closed to bulk use. |
 | DL-006-07 | **A fixed reference set guards every change to the interpretation.** | Check by hand. | Interpretation quality drifts silently when its logic or provider changes. A reference set turns "seems fine" into a pass/fail check, and the PRD's own example is its first row. |
+| DL-006-08 | **Natural-language search is limited to paying subscribers (Standard and Premium), enforced on the server** (owner decision, 2026-12-01, issue #5 point e; D-64; server enforcement tracked in issue #220). | Public to visitors with rate limits (the original rule, RF-BUS-12). Any signed-in account, including Free. A limited number of free uses. | Each interpretation is a paid AI call, and the owner does not want costs from people who pay nothing. The feature is shown locked, with an invitation, to visitors and Free accounts, so it still works as a reason to subscribe or register. Ordinary filtered search and property pages stay public. Narrows D-29 and RF-BUS-12 for RF-BUS-05 only. The PRD does not yet define the plan catalog (Q-15), so "Standard" and "Premium" are the plan names the owner used, and SPEC-012 holds the catalog. |

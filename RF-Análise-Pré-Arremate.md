@@ -8,7 +8,7 @@ A análise pré-arremate acontece **antes** da jornada de aquisição. Ela reún
 
 ### Histórias de usuário
 - Como **buscador**, quero filtrar os imóveis da Caixa pelo que procuro para não precisar varrer o site do banco.
-- Como **buscador**, quero descrever o que procuro em linguagem natural e ver os filtros preenchidos.
+- Como **buscador com plano pago**, quero descrever o que procuro em linguagem natural e ver os filtros preenchidos.
 - Como **buscador**, quero salvar uma busca e ser avisado quando surgirem imóveis novos que a atendam.
 - Como **buscador**, quero ser lembrado das datas de um leilão que me interessa.
 
@@ -20,14 +20,14 @@ A análise pré-arremate acontece **antes** da jornada de aquisição. Ela reún
 | RF-BUS-02 | Filtrar por estado, cidade, bairro, tipo de imóvel, modalidade de venda, faixa de preço, desconto mínimo sobre a avaliação, formas de pagamento aceitas (recursos próprios, FGTS, financiamento) e situação de ocupação. O imóvel com ocupação **desconhecida** passa no filtro de ocupação e aparece com o rótulo "ocupação não informada". | Todas | F1 |
 | RF-BUS-03 | Não mostrar como ativos os imóveis cuja data de venda já passou ou que deixaram de estar disponíveis. | Todas | F1 |
 | RF-BUS-04 | Ordenar resultados por preço, desconto e data do leilão. | Todas | F1 |
-| RF-BUS-05 | Descrever a busca em linguagem natural, por exemplo "casa em Natal até 200 mil que aceite financiamento", e ver os filtros preenchidos para revisar antes de buscar. | Todas | F1 |
+| RF-BUS-05 | Descrever a busca em linguagem natural, por exemplo "casa em Natal até 200 mil que aceite financiamento", e ver os filtros preenchidos para revisar antes de buscar. Exige **conta com plano pago (Standard ou Premium)**, garantido no servidor; visitantes e contas Free veem o recurso bloqueado, com convite para assinar (visitante: criar conta ou entrar) (D-64). | Assinante Standard ou Premium | F1 |
 | RF-BUS-06 | Ver a página do imóvel com fotos, descrição, endereço, valor de avaliação, preço mínimo, desconto, modalidade, fases e datas, formas de pagamento, regras de despesas (quem paga IPTU e condomínio, conforme o edital) e acesso à matrícula e ao edital. | Todas | F1 |
 | RF-BUS-07 | Favoritar imóveis e ver a lista de favoritos. | Todas | F1 |
 | RF-BUS-08 | Salvar uma combinação de filtros com um nome e reaplicá-la depois. | Todas | F1 |
 | RF-BUS-09 | Ativar alertas em um filtro salvo para ser avisado de imóveis novos e mudanças (ver [Notificações](RF-Notificações)). | Todas | F1 |
 | RF-BUS-10 | Criar lembretes para datas de um imóvel, como abertura de proposta ou data do leilão, escolhendo a antecedência. | Todas | F1 |
 | RF-BUS-11 | Enviar um imóvel da busca direto para a calculadora de viabilidade, com os dados do imóvel já preenchidos. | Todas | F1 |
-| RF-BUS-12 | A busca (RF-BUS-01 a RF-BUS-06) e as páginas dos imóveis são **públicas**, sem login. Favoritos, filtros salvos, alertas, lembretes, calculadora e a leitura da análise por IA exigem conta; ao tentar usá-los, o visitante é convidado a entrar ou criar conta. | Visitante, todas | F1 |
+| RF-BUS-12 | A busca (RF-BUS-01 a RF-BUS-04 e RF-BUS-06) e as páginas dos imóveis são **públicas**, sem login. A **busca em linguagem natural (RF-BUS-05) não é pública**: exige plano pago, Standard ou Premium (D-64). Abrir a **matrícula** exige conta com login, de qualquer plano (D-65). Favoritos, filtros salvos, alertas, lembretes, calculadora e a leitura da análise por IA exigem conta; ao tentar usá-los, o visitante é convidado a entrar ou criar conta. | Visitante, todas | F1 |
 
 ---
 

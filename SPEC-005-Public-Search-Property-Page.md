@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Draft |
 | **Issue** | [#5](https://github.com/rafaelfqueiroz/farol-de-leiloes/issues/5) |
-| **PRD source** | [Análise pré-arremate](RF-Análise-Pré-Arremate#busca-de-imóveis) (RF-BUS-02, RF-BUS-04, RF-BUS-06, RF-BUS-12), [Contas, papéis e planos](RF-Contas-e-Planos) (RF-CON-20), [Requisitos não funcionais](Requisitos-Não-Funcionais) (RNF-27), [Decisões](Questões-em-Aberto-e-Decisões) (D-51) |
+| **PRD source** | [Análise pré-arremate](RF-Análise-Pré-Arremate#busca-de-imóveis) (RF-BUS-02, RF-BUS-04, RF-BUS-06, RF-BUS-12), [Contas, papéis e planos](RF-Contas-e-Planos) (RF-CON-20), [Requisitos não funcionais](Requisitos-Não-Funcionais) (RNF-27), [Decisões](Questões-em-Aberto-e-Decisões) (D-51, D-64, D-65) |
 | **Depends on** | [SPEC-004](SPEC-004-Caixa-Daily-Import) |
 | **Required by** | [SPEC-006](SPEC-006-Natural-Language-Search), [SPEC-007](SPEC-007-Favorites-Saved-Filters-Reminders), [SPEC-013](SPEC-013-Investor-Profile-Radar), [SPEC-014](SPEC-014-Viability-Calculator), [SPEC-015](SPEC-015-Manual-Legal-Analysis) |
 | **Milestone** | M1 |
@@ -23,11 +23,11 @@ The other constraint is legal. The platform shows Caixa properties but does not 
 
 | ID | Rule |
 |---|---|
-| BR-005-01 | Search, results, property pages and natural-language search (SPEC-006) can be used without an account or sign-in (RF-BUS-12, RF-CON-20, D-29). |
+| BR-005-01 | Search, results and property pages can be used without an account or sign-in (RF-BUS-12, RF-CON-20, D-29). The one exception on the property page is opening the matrícula (BR-005-28). Natural-language search is not part of this spec: it is governed by SPEC-006 and limited to paying subscribers (D-64). |
 | BR-005-02 | Visitors can see the actions that need an account (favorite, save filter, turn on alerts, create a reminder, open the viability calculator). Using one of them asks the visitor to sign in or create an account, and nothing is saved for a visitor (RF-BUS-12, RF-CON-20). |
 | BR-005-03 | When a visitor signs in or creates an account from that prompt, they return to the search or property page they were on, with the same filters. |
 | BR-005-04 | The server refuses account-only operations from unauthenticated requests, whatever the interface shows (RF-CON-20; SPEC-002). |
-| BR-005-05 | Nothing in this spec depends on plan or persona. Visitors and every persona get the same search, results and property pages (RF-BUS-12). |
+| BR-005-05 | Nothing in this spec depends on plan or persona. Visitors and every persona get the same search, results and property pages (RF-BUS-12). Opening the matrícula depends only on being signed in, never on plan or persona (BR-005-28). |
 
 ## Results
 
@@ -53,20 +53,23 @@ The other constraint is legal. The platform shows Caixa properties but does not 
 | BR-005-18 | The property page shows: photos, description, address, appraisal value, current minimum price, discount, modality, sale rounds with their dates, accepted payment methods, expense rules, and access to the matrícula and the edital (RF-BUS-06). |
 | BR-005-19 | For properties with more than one round (for example SFI auctions with 1st and 2nd rounds), the page lists every round with its minimum price and date in Brasília time, and highlights the current round (RF-BUS-06). |
 | BR-005-20 | The expense rules state who pays IPTU and condominium fees, as published by Caixa for that sale. If Caixa has not published them, the page says "not informed", never a guessed default (RF-BUS-06). |
-| BR-005-21 | The matrícula and edital open from the page through the platform's stored copies (SPEC-004, BR-004-22). If a document is not available, the page says so (RF-BUS-06). |
+| BR-005-21 | The matrícula and edital open from the page through the platform's stored copies (SPEC-004, BR-004-22), subject to BR-005-28 for the matrícula. If a document is not available, the page says so (RF-BUS-06). |
 | BR-005-22 | Any field still **unknown** (SPEC-004, BR-004-15) is shown as "not yet available". It is never shown as empty, zero, "no" or "unoccupied" (RF-BUS-06). |
 | BR-005-23 | The page of an inactive or unavailable property is still reachable by its address. It is clearly marked as no longer available for sale, shows the last known data, and does not appear in search results (RF-BUS-06, RF-BUS-03). |
 | BR-005-24 | A property number the platform has never imported shows a "not found" page (RF-BUS-06). |
 | BR-005-25 | The property page states that the platform does not place bids or make payments to Caixa, and links to the property's page on Caixa's official site for that purpose (RNF-27). |
 | BR-005-26 | The property page links to the account features that start from a property: favorite and reminder (SPEC-007), viability calculator (SPEC-014) and legal analysis (SPEC-015). This spec defines only the links, and their access follows BR-005-02 (RF-BUS-12). |
 | BR-005-27 | A property whose occupancy is unknown shows the label "ocupação não informada" on its search result and on its page, in place of the generic "not yet available" of BR-005-22. The label is never replaced by "occupied" or "unoccupied". (RF-BUS-06, D-51) |
+| BR-005-28 | The matrícula can be opened by **any signed-in account, on any plan and in any role**. A visitor sees the matrícula action on the property page; using it invites the visitor to create an account or sign in, and afterwards returns them to the same property page. The server refuses a matrícula request that has no signed-in session, whatever the interface shows. The edital stays open to everyone (RF-BUS-06, RF-BUS-12, D-65). |
 
 # Acceptance Criteria
 
-- [ ] With no session, a visitor can search, change filters and sort, page through results and open any property page with no sign-in prompt.
+- [ ] With no session, a visitor can search, change filters and sort, page through results and open any property page with no sign-in prompt. The visitor sees the matrícula action and the edital; opening the edital needs no sign-in.
 - [ ] A visitor who clicks "favorite" is asked to sign in or create an account. After signing in they are back on the same property page, and nothing was saved before sign-in.
 - [ ] A request to create a favorite with no credentials is refused by the server with "unauthorized", even when sent outside the interface.
 - [ ] A signed-in searcher on any plan, a visitor and an advisor get identical results for the same filters.
+- [ ] A visitor who tries to open a matrícula is invited to create an account or sign in, and lands back on the same property page. A signed-in account on the Free plan, a Standard account and an advisor can all open it.
+- [ ] A request for a matrícula file with no credentials is refused by the server with "unauthorized", even when sent outside the interface.
 - [ ] Filter state = RN, cities = Natal and Parnamirim, type = house returns houses in either city and nothing outside RN.
 - [ ] Payment methods = FGTS and financing returns only properties that accept both. A property accepting only FGTS is excluded.
 - [ ] A property collected today with payment methods **unknown** is excluded when any payment-method filter is set, and included when none is.
@@ -86,7 +89,7 @@ The other constraint is legal. The platform shows Caixa properties but does not 
 
 # Out of Scope
 
-- Natural-language search (SPEC-006).
+- Natural-language search (SPEC-006). It is not public: it needs a paid plan (D-64).
 - Favorites, saved filters and reminders behavior (SPEC-007). Alerts (SPEC-008). This spec covers only their entry points.
 - Plan-based limits on account features (favorites, saved filters, alerts, simulations): TBD in PRD (Q-15).
 - Sign-in, sign-up and account rules (SPEC-001). Server-side permission framework (SPEC-002).
@@ -100,9 +103,11 @@ The other constraint is legal. The platform shows Caixa properties but does not 
 
 | # | Decision | Alternatives considered | Rationale |
 |---|---|---|---|
-| DL-005-01 | **Search, property pages and natural-language search are public and not tied to any plan.** | Require sign-in to search. Gate natural-language search behind a paid plan. | D-29 and RF-BUS-12 make RF-BUS-01 to RF-BUS-06 public, and RF-BUS-05 (natural-language search) is in that range. Gating any of them would contradict the PRD and close the front door P1 is about. |
+| DL-005-01 | **Search and property pages are public and not tied to any plan. Natural-language search is not part of this spec and is not public** (updated 2026-12-01, D-64). | Require sign-in to search. Keep natural-language search public (the original wording of this row). | D-29 and RF-BUS-12 make RF-BUS-01 to RF-BUS-04 and RF-BUS-06 public. Gating them would contradict the PRD and close the front door P1 is about. Natural-language search left this range: the owner limited it to paying subscribers because each interpretation is a paid AI call (D-64, SPEC-006 DL-006-08). |
 | DL-005-02 | **Selected payment methods combine with AND.** | OR: the property accepts any of the selected methods. | A buyer selects the methods they intend to use. Someone planning to use FGTS plus financing cannot buy a property that takes only one of them. OR would show properties they cannot buy the way they plan to. The cost: a buyer who means "either" must run two searches. |
 | DL-005-03 | **Unknown values are excluded when property type or payment methods are filtered. Unknown occupancy is the exception: it passes the occupancy filter, labelled "ocupação não informada"** (D-51 for occupancy; the rest is spec-level). | Include every unknown, marked "unknown". Exclude unknown occupancy too (the earlier rule). Treat unknown as "no". | Including unknown payment methods makes "accepts financing" return properties that may not, and a buyer who skips the label bids on a property they cannot finance (fear "travar no fim", P2). Occupancy is different: Caixa's occupancy is often absent, excluding it hides properties the buyer might want to check, and the Radar already keeps them (SPEC-013), so search and Radar must not disagree. Treating unknown as "no" or "unoccupied" is false data. The other exclusions are temporary: the property appears once collected (SPEC-004, BR-004-19), and alerts report it then (SPEC-008, BR-008-16). |
 | DL-005-04 | **The default sort is auction date, soonest first.** | Highest discount first. Most recently listed first. | The PRD sets no default. Date-first puts deadlines in front, and a missed date cannot be recovered, while a missed discount can still be found later. Logged so the product owner can change it. |
 | DL-005-05 | **Pages of unavailable properties stay reachable, with a notice.** | Return "not found" once unavailable. | Favorites, reminders, legal analyses and journeys link to the property page after the sale. A "not found" page breaks all of them and loses the data the investor needs. RF-BUS-03 forbids showing them as *active*, not showing them at all. |
 | DL-005-06 | **After signing in from a prompt, the visitor returns to where they were.** | Send them to the home page. | Being sent elsewhere loses the property or filter set that made them sign up, and they have to redo the search. It is a small addition with no conflict with the PRD. |
+| DL-005-07 | **Natural-language search leaves this spec's public scope** (owner decision, 2026-12-01, issue #5 point e; D-64). BR-005-01 no longer lists it, and BR-005-05 holds without it. | Keep it public with abuse limits (the earlier rule). | The owner does not want AI costs from people who pay nothing. Search with filters and property pages stay public as before. SPEC-006 now owns the access rule. |
+| DL-005-08 | **Any signed-in account can open the matrícula, on any plan; visitors get the account prompt** (owner decision, 2026-12-01, issue #5 point g; D-65, BR-005-28). | Admins only (the earlier rule). Everyone, with no sign-in. A paid plan. | The owner opened it to every signed-in account (before, only admins could). Visitors get the invitation to create an account. Enforced on the server, not only hidden in the interface. |

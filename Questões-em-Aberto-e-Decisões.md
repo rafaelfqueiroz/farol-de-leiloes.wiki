@@ -67,7 +67,7 @@
 | D-26 | 29/10/2026 | Fases de entrega aprovadas: F1 encontrar e analisar; F2 conduzir e acompanhar; F3 automatizar e ampliar. Os **planos pagos** entram na **F1**. |
 | D-27 | 29/10/2026 | O assessor atua por meio de um **escritório** com vários membros, cada um com **login próprio** e o mesmo papel. |
 | D-28 | 29/10/2026 | Depois que o vínculo termina, o investidor mantém acesso **somente leitura** às jornadas **encerradas**. As jornadas em andamento ficam com o assessor. |
-| D-29 | 29/10/2026 | Busca e páginas de imóveis são **públicas**. Favoritos, filtros salvos, alertas, lembretes e calculadora exigem conta. |
+| D-29 | 29/10/2026 | Busca e páginas de imóveis são **públicas**. Favoritos, filtros salvos, alertas, lembretes e calculadora exigem conta. Restringida pela D-64 (busca em linguagem natural) e pela D-65 (matrícula). |
 | D-30 | 29/10/2026 | Encaixe: critérios eliminatórios mais pesos de **40% desconto, 30% tipo, 20% bairro e 10% folga no preço**. |
 | D-31 | 29/10/2026 | **Desocupar** pode correr em paralelo com **Regularizar**. Reformar espera as duas. |
 | D-32 | 29/10/2026 | O prazo médio é calculado **por assessor** (escritório) e só é exibido depois de **5 jornadas encerradas**. Antes disso, nenhum prazo médio é mostrado. O prazo médio também alimenta o **portfólio do assessor**. |
@@ -102,3 +102,5 @@
 | D-61 | 30/10/2026 | Na carteira, jornadas canceladas aparecem como linha "cancelada" com o valor aportado, **fora de todos os totais**. Jornadas de lance não vencedor não aparecem. |
 | D-62 | 30/10/2026 | Só jornadas **concluídas** podem ser avaliadas no portfólio. Jornadas canceladas e de lance não vencedor não recebem avaliação. |
 | D-63 | 15/11/2026 | O **e-mail da conta não pode ser alterado** por ninguém (conta com senha ou Google): é a identidade única de acesso. O perfil edita só **nome e telefone**; o e-mail aparece somente leitura. Altera RF-CON-04 e a SPEC-001 (BR-001-25/26, DL-001-04). Dados já guardados de CPF, data de nascimento, sexo e endereço **ficam sem uso até a SPEC-010**; o perfil deixa de mostrá-los e coletá-los. O consentimento de WhatsApp fica para a SPEC-010. |
+| D-64 | 01/12/2026 | A **busca em linguagem natural não é pública**: só **assinantes pagantes** (planos Standard e Premium) a usam. Visitantes e contas Free a veem bloqueada, com convite para assinar (visitantes: criar conta ou entrar). Motivo: cada interpretação é uma chamada de IA paga, e não se quer custo com quem não paga. A busca comum com filtros e as páginas dos imóveis continuam públicas. O acesso é garantido no servidor (issue #220). Restringe a D-29 (que continua valendo para o resto) e altera RF-BUS-05, RF-BUS-12 e RF-CON-20. |
+| D-65 | 01/12/2026 | A **matrícula** do imóvel pode ser aberta por **qualquer conta com login, de qualquer plano**; o visitante recebe o convite para criar conta. Antes, só administradores abriam. O edital continua aberto na página do imóvel. Altera RF-BUS-12 e a SPEC-005. |

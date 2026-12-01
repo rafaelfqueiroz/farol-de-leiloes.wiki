@@ -33,8 +33,9 @@
 | RF-CON-17 | O assessor atua por meio de um **escritório**, que é dono dos clientes, perfis e jornadas. Um profissional autônomo é um escritório com um membro. | A | F1 |
 | RF-CON-18 | O escritório pode ter **vários membros**, cada um com **login próprio** e o mesmo papel de assessor. O plano e os limites são do escritório. | A | F1 |
 | RF-CON-19 | Um membro do escritório pode convidar e remover outros membros. Um membro removido perde acesso aos dados do escritório. | A | F1 |
-| RF-CON-20 | Visitantes **sem conta** podem buscar imóveis e ver as páginas dos imóveis. Favoritos, filtros salvos, alertas, lembretes e a calculadora exigem conta (ver RF-BUS-12). | Visitante | F1 |
+| RF-CON-20 | Visitantes **sem conta** podem buscar imóveis com filtros e ver as páginas dos imóveis. A matrícula, os favoritos, os filtros salvos, alertas, lembretes e a calculadora exigem conta (ver RF-BUS-12, D-65). A busca em linguagem natural exige plano pago, Standard ou Premium: visitantes e contas Free a veem bloqueada, com convite para assinar (D-64). | Visitante | F1 |
 | RF-CON-21 | Quando o plano do escritório vence (falha de pagamento ou cancelamento que chega ao fim do período pago), tudo continua funcionando por **10 dias de carência**. Depois, o escritório fica **somente leitura**: não inicia jornadas nem altera jornadas, perfis, clientes ou documentos, até pagar de novo. Os investidores continuam lendo suas jornadas. Nada é apagado. | A, I | F1 |
+| RF-CON-22 | A **busca em linguagem natural** (RF-BUS-05) é recurso dos planos **Standard e Premium**; contas Free e visitantes não a usam (D-64). O acesso é garantido no servidor (RF-CON-16). Preços e demais limites dos planos seguem em aberto (Q-15). | Todas | F1 |
 
 ## Pendências
 
