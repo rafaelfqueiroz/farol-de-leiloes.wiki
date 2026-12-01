@@ -47,7 +47,7 @@ Em cada fase, o investidor vê o tempo decorrido, recebe uma mensagem a cada ava
 
 | Problema | Como a plataforma trata | Módulos |
 |---|---|---|
-| **P1. Encontrar é trabalhoso** | Busca com filtros úteis, atualizada todo dia, com favoritos, filtros salvos, lembretes e busca em linguagem natural (esta para assinantes pagantes). | [Análise pré-arremate](RF-Análise-Pré-Arremate) |
+| **P1. Encontrar é trabalhoso** | Busca com filtros úteis, atualizada todo dia, com favoritos, filtros salvos, lembretes e busca em linguagem natural (esta para membros de escritórios com o plano do assessor). | [Análise pré-arremate](RF-Análise-Pré-Arremate) |
 | **P2. Pós-arremate incerto** | Jornada padrão com fases, prazos, checklists e mensagens que explicam cada etapa. A análise jurídica antes do lance reduz os riscos de morador, dívida e golpe. | [Jornada de aquisição](RF-Jornada-de-Aquisição), [Análise pré-arremate](RF-Análise-Pré-Arremate) |
 | **P3. Assessoria sem ferramenta** | O assessor conduz todos os clientes em um só lugar. O investidor acompanha sozinho, o que reduz cobranças de posição. | [Jornada de aquisição](RF-Jornada-de-Aquisição), [Acompanhamento do investidor](RF-Acompanhamento-do-Investidor) |
 | **P4. Ferramentas param na busca** | A plataforma cobre também regularização, desocupação, reforma e venda, com custos reais e resultado final. | [Jornada de aquisição](RF-Jornada-de-Aquisição), [Calculadora](Calculadora-de-Viabilidade) |

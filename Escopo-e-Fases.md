@@ -31,7 +31,7 @@ As fases abaixo agrupam os requisitos em entregas que fazem sentido sozinhas. El
 **Objetivo**: o assessor encontra imóveis no perfil dos clientes mais rápido, e o buscador encontra e avalia imóveis sozinho.
 - Contas e as três personas, com vínculo entre assessor e cliente e escritórios com vários membros.
 - Planos pagos, para que os limites de cada plano valham desde o início (ver [Modelo de negócio](Modelo-de-Negócio)).
-- Busca pública nos imóveis da Caixa, filtros salvos, favoritos, lembretes e busca em linguagem natural (esta só para assinantes Standard e Premium, D-64).
+- Busca pública nos imóveis da Caixa, filtros salvos, favoritos, lembretes e busca em linguagem natural (esta só para membros de escritórios com o plano do assessor, D-64).
 - Perfil do investidor, Radar diário com encaixe por perfil e alertas por e-mail (imóvel novo e mudança).
 - Calculadora de viabilidade.
 - Registro manual da análise jurídica pelo assessor.
