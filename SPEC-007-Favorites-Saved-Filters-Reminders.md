@@ -42,9 +42,9 @@ These three features are also the sources of most F1 notifications. Favorites an
 |---|---|
 | BR-007-08 | A user can save the current combination of search filters (all filters of SPEC-005, BR-005-07, including filters filled by natural-language search) under a name (RF-BUS-08). |
 | BR-007-09 | Saved-filter names must not be empty and must be unique per user, ignoring case and leading or trailing spaces (RF-BUS-08). |
-| BR-007-10 | Applying a saved filter restores exactly the saved filter values and runs the search. A saved value that matches no current option (for example a neighborhood that currently has no active properties) is still applied, giving zero results for it rather than being dropped (RF-BUS-08). |
+| BR-007-10 | Applying a saved filter restores exactly the saved filter values and sort order and runs the search. A saved value that matches no current option (for example a neighborhood that currently has no active properties) is still applied, giving zero results for it rather than being dropped (RF-BUS-08). |
 | BR-007-11 | A user can rename and delete their saved filters. Deleting a saved filter also ends its alerts (SPEC-008, BR-008-14) (RF-BUS-08). |
-| BR-007-12 | A saved filter stores filter values only: not a snapshot of results, not the natural-language text that filled it, and not the sort order (RF-BUS-08). |
+| BR-007-12 | A saved filter stores the search's filter values and its sort order, and nothing else of the page state, such as the page number or page size: not a snapshot of results, and not the natural-language text that filled it (RF-BUS-08). |
 
 ## Reminders
 
@@ -102,3 +102,4 @@ These three features are also the sources of most F1 notifications. Favorites an
 | DL-007-05 | **The delivery channel comes from notification preferences, not from each reminder.** | Choose the channel on each reminder. | RF-NOT-03 sets the channel per event type. A per-reminder channel would create two places to decide the same thing, and they would contradict each other once WhatsApp arrives (SPEC-025). |
 | DL-007-06 | **The lead time is free (days, hours or minutes).** | A fixed set of choices (1 hour, 1 day, 1 week). | RF-BUS-10 says "escolhendo a antecedência", with no fixed set. A fixed set would cover common cases with fewer clicks, so the interface may offer shortcuts, but the rule cannot limit the choice to them. |
 | DL-007-07 | **A saved filter stores values only, and reapplies values that are no longer offered.** | Store the natural-language text and re-interpret it. Drop values no longer offered. | Re-interpreting can give a different result each time (SPEC-006). Dropping a neighborhood with no current properties silently widens the search to the whole city, and the user's alert (SPEC-008) would start reporting properties they never asked for. |
+| DL-007-08 | **Saved filters keep the sort.** | Store the filter values only and reopen the search in its default order. | On 01/12/2026 the owner decided (issue [#5](https://github.com/rafaelfqueiroz/farol-de-leiloes/issues/5), frontend decisions) that "Salvar filtro" saves every SPEC-005 filter and the sort, so a saved search reopens in the order the user chose. Implemented in PR [#236](https://github.com/rafaelfqueiroz/farol-de-leiloes/pull/236). Page number and page size are still not saved. |
