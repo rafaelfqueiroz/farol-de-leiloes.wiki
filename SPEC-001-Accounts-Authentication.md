@@ -32,8 +32,8 @@ The second constraint is that two sign-in methods meet on one email address. Goo
 | ID | Rule |
 |---|---|
 | BR-001-04 | A new email-and-password account gets an email with a confirmation link. Until the email is confirmed, the account can sign in, edit its profile and ask for a new link. It cannot use any feature that requires an account (favorites, saved filters, alerts, reminders, calculator, support form, client and journey features), and it receives no notifications except account notifications (RF-CON-01). |
-| BR-001-05 | A confirmation link works once and expires **24 hours** after it is issued. Issuing a new link makes every earlier unused link for the same account stop working (RNF-11). |
-| BR-001-06 | An unconfirmed account can ask for a new confirmation link at any time (RF-CON-01). |
+| BR-001-05 | A confirmation link works once and expires **24 hours** after it is issued. Once a new link has been sent, every earlier unused link for the same account stops working. A send that fails removes no link (RNF-11). |
+| BR-001-06 | An unconfirmed account can ask for a new confirmation link. Each account can have it resent at most once every 2 minutes and 5 times per hour; the email sent at sign-up does not count. Over the limit nothing is sent, and the person sees how long to wait, with the resend button disabled and counting down. A resend that fails is not shown as sent (RF-CON-01). |
 | BR-001-07 | Confirmation and recovery emails are account notifications. They are always sent, whatever the notification preferences (SPEC-008) (RF-CON-01, RF-CON-03). |
 
 ## Google sign-in
@@ -95,7 +95,7 @@ The second constraint is that two sign-in methods meet on one email address. Goo
 - [ ] Registering `Ana@Example.com ` and then `ana@example.com` gives one account. The second sign-up is rejected, and sign-in works with either spelling.
 - [ ] An account created by email and password, one created by Google and one created by accepting an advisor's invitation each have only the searcher persona, checked through the API.
 - [ ] An unconfirmed account can sign in, but adding a favorite is refused with a message asking to confirm the email. After confirmation the same action succeeds.
-- [ ] A confirmation link used a second time fails. A link opened 24 hours and 1 minute after it was issued fails. After a new link is requested, the earlier one fails.
+- [ ] A confirmation link used a second time fails. A link opened 24 hours and 1 minute after it was issued fails. After a new link has been sent, the earlier one fails.
 - [ ] A recovery request for an unknown email gives the same response as one for a known email, and no email is sent.
 - [ ] A recovery link fails on second use and 61 minutes after it was issued. When two links are requested, only the newest works.
 - [ ] After a password reset on one device, a session open on another device is refused on its next request.
@@ -142,3 +142,4 @@ The second constraint is that two sign-in methods meet on one email address. Goo
 | DL-001-08 | **Temporary throttling of failed sign-ins, without account lockout.** | Lock the account after N failures. CAPTCHA. | Lockout lets anyone deny service to a known user by typing wrong passwords. A CAPTCHA adds a third-party dependency and an accessibility barrier (SPEC-003, BR-003-14). Throttling slows guessing without giving an attacker a lockout lever. |
 | DL-001-09 | **7-day sessions, revocable on the server.** | Long-lived sessions that cannot be revoked. Short access sessions with a refresh mechanism. | A session the server cannot revoke makes sign-out cosmetic, and a password reset leaves the attacker logged in. A refresh mechanism is more machinery than the product needs now. A server-side record checked per request gives revocation at no extra cost. |
 | DL-001-10 | **Recovery emails are limited per account (owner, 2026-12-16).** At most one every 2 minutes and 5 per hour. The limit per origin stays. | A limit per origin only. | The number of recovery emails one person receives stays small and predictable. |
+| DL-001-11 | **Confirmation email resends are limited per account, with a visible wait (owner, 2026-12-17).** At most one every 2 minutes and 5 per hour, counted apart from recovery emails. | No limit per account. Refuse without saying how long to wait. | The person is signed in, so telling them when they can ask again discloses nothing, and they do not press a button that cannot send. |
