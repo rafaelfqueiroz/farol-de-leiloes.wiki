@@ -68,8 +68,8 @@ The second constraint is that two sign-in methods meet on one email address. Goo
 
 | ID | Rule |
 |---|---|
-| BR-001-21 | A recovery request gets the same visible response whether or not an account exists for the email. An email goes out only when one does (RF-CON-03). |
-| BR-001-22 | A recovery link works once and expires **1 hour** after it is issued. Issuing a new link makes earlier unused links stop working. A successful reset makes every outstanding recovery link stop working (RF-CON-03, RNF-11). |
+| BR-001-21 | A recovery request gets the same visible response whether or not an account exists for the email. An email goes out only when one does (RF-CON-03). Each account receives at most one recovery email every 2 minutes and 5 per hour. Over the limit nothing is sent and the response is the same. |
+| BR-001-22 | A recovery link works once and expires **1 hour** after it is issued. Once a new link has been sent, earlier unused links stop working. A send that fails removes no link. A successful reset makes every outstanding recovery link stop working (RF-CON-03, RNF-11). |
 | BR-001-23 | Confirmation and recovery links contain a random token of at least 128 bits from a cryptographically secure source. The platform stores only a one-way hash of the token (RNF-11). |
 | BR-001-24 | Recovery works for accounts that only use Google too. Finishing it adds email-and-password sign-in to the account (RF-CON-03). |
 
@@ -141,3 +141,4 @@ The second constraint is that two sign-in methods meet on one email address. Goo
 | DL-001-07 | **Minimum 8 characters, no rules about character kinds.** | 6 characters. Rules requiring digits or symbols. | 6 characters is too easy to brute-force offline if the hashes leak. Rules about character kinds push users to predictable patterns (`Senha@123`) without real gain, and current password guidance advises against them. |
 | DL-001-08 | **Temporary throttling of failed sign-ins, without account lockout.** | Lock the account after N failures. CAPTCHA. | Lockout lets anyone deny service to a known user by typing wrong passwords. A CAPTCHA adds a third-party dependency and an accessibility barrier (SPEC-003, BR-003-14). Throttling slows guessing without giving an attacker a lockout lever. |
 | DL-001-09 | **7-day sessions, revocable on the server.** | Long-lived sessions that cannot be revoked. Short access sessions with a refresh mechanism. | A session the server cannot revoke makes sign-out cosmetic, and a password reset leaves the attacker logged in. A refresh mechanism is more machinery than the product needs now. A server-side record checked per request gives revocation at no extra cost. |
+| DL-001-10 | **Recovery emails are limited per account (owner, 2026-12-16).** At most one every 2 minutes and 5 per hour. The limit per origin stays. | A limit per origin only. | The number of recovery emails one person receives stays small and predictable. |
