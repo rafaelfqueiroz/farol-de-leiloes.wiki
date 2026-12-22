@@ -51,7 +51,7 @@ Account administration has the same tension in a smaller form. The admin has to 
 | BR-009-16 | Deactivation deletes nothing and moves nothing. The account's data, its office memberships and the history of its changes all stay. While the account is deactivated, its memberships give no access. Investors of an office whose members are deactivated keep their own access to their journeys (SPEC-002, BR-002-05). Deactivation does not cancel any subscription (SPEC-012) (RF-ADM-03). |
 | BR-009-17 | The admin can reactivate a deactivated account, which restores sign-in with memberships as they were. Reminders whose time passed while the account was deactivated are not sent late. Every deactivation and reactivation is recorded with the admin, time and reason (RF-ADM-03). |
 | BR-009-18 | A deactivated account keeps its email address, which cannot be used to create another account (RF-ADM-03). |
-| BR-009-19 | An admin cannot deactivate the account they are signed in with (RF-ADM-03). |
+| BR-009-19 | An admin cannot deactivate the account they are signed in with. The platform always keeps an active admin: an admin cannot close their own account (SPEC-010, BR-010-13), and the admin capability cannot be revoked, when no other active admin would remain (RF-ADM-03). |
 | BR-009-20 | After valid credentials, a deactivated account's sign-in attempt shows that the account is deactivated and gives the support email address. Invalid credentials get the usual failure message (SPEC-001, BR-001-14) (RF-ADM-03). |
 | BR-009-21 | Account administration is limited to viewing, deactivating and reactivating. The admin cannot edit an account's profile, email, personas, memberships or plan. Those change only through their own flows (SPEC-001, BR-001-30) (RF-ADM-03). |
 
