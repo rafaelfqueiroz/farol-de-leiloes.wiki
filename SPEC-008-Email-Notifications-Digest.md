@@ -88,8 +88,8 @@ The second constraint is that a notification must reach only someone who still h
 | BR-008-29 | Reminders and journey events are sent individually, when they happen: a reminder at its send time (SPEC-007, BR-007-21), a journey event when it is emitted (RF-NOT-07, D-37). |
 | BR-008-30 | An individual notification is delivered no later than 15 minutes after its send time or emission (RF-NOT-07). |
 | BR-008-31 | An individual notification is delivered at most once per recipient per channel (RF-NOT-07). |
-| BR-008-32 | A failed send is retried a configured, limited number of times. If every attempt fails, the failure is recorded, and a reminder's status becomes **failed** (SPEC-007, BR-007-17) (RF-NOT-07). |
-| BR-008-33 | Every send attempt is logged with event type, recipient, channel, time and outcome (RF-NOT-01). |
+| BR-008-32 | A failed send is retried a configured, limited number of times. If every attempt fails, the failure is recorded, and a reminder's status becomes **failed** (SPEC-007, BR-007-17) (RF-NOT-07). Sending respects the sender's rate limit: an account notification does not wait behind a batch, and a message the sender refuses because of the rate is retried later. |
+| BR-008-33 | Every send attempt is logged with event type, recipient, channel, time and outcome (RF-NOT-01). A successful outcome means the sender accepted the message, not that it was delivered. The log keeps the sender's id of the message when it gives one. |
 | BR-008-34 | Notifications are written in Brazilian Portuguese, with amounts in reais and dates in Brazilian format in Brasília time (RF-NOT-01; RNF-09, RNF-10). |
 
 # Acceptance Criteria
@@ -164,3 +164,5 @@ The second constraint is that a notification must reach only someone who still h
 | DL-008-18 | **Passing the auction date is not news for a filter.** A favorite is told when Caixa removes the property (owner, 2026-12-16). | Report it for filters and favorites. | A broad filter would fill the digest with ended auctions every day. Someone who favorited the property chose to follow that one. |
 | DL-008-19 | **A match for a reason the spec does not name is reported as new** (owner, 2026-12-16). | Report it as changed, naming the reason. Do not report it. | The user sees the property under the filter for the first time, and nothing is hidden. |
 | DL-008-20 | **A favorite that returns to Caixa's list is reported** (owner, 2026-12-16). | Say nothing, as before. | The user was told it was gone, so its return is the news they want. |
+| DL-008-21 | **E-mail templates stay in the product's repository (owner, 2026-12-22).** The system builds each email and hands the finished message to a sender. No provider hosts or edits the content. | A third-party notification service that holds the content and delivers it. | The wording and layout stay under the same review and tests as the rest of the product, and no further company holds them. |
+| DL-008-22 | **Email is sent through Amazon SES, from the São Paulo region (owner, 2026-12-22).** SMS and WhatsApp are decided later. | Another email provider. | Cost, sending from São Paulo, and it works with the sending method the product already uses. |
