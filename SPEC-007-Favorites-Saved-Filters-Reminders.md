@@ -61,6 +61,7 @@ These three features are also the sources of most F1 notifications. Favorites an
 | BR-007-21 | At its send time, a reminder is handed to the notification service as a "property date reminder" event, delivered individually (SPEC-008, BR-008-29). The channel follows the user's notification preferences (SPEC-008, BR-008-02), not a choice made on each reminder (RF-BUS-10). |
 | BR-007-22 | The reminder list shows each reminder's property, date, lead time, send time and status, sorted by send time, with all times in Brasília time (RF-BUS-10, RNF-10). |
 | BR-007-23 | While reminder emails are off, no reminder can be created: the reminder form says they are off and offers to turn them on. |
+| BR-007-24 | At most 50 new reminders can be created per account in any 24 hours. A deleted reminder does not count. |
 
 # Acceptance Criteria
 
